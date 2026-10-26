@@ -12,15 +12,15 @@
 
 在数字人直播中，弹幕互动不仅仅是观众输入文字的一种方式，它是维持和增强用户体验的关键机制。通过良好的弹幕互动设计，数字人直播能在娱乐、信息传达和用户参与度之间找到平衡，从而提升整体直播质量和商业潜能。为了实现实时互动的功能，目前我们有两种弹幕互动的形式：一种是在直播间弹幕区通过用文本展示回复，另一种方式是把回复的内容通过TTS和唇驱让数字人口播。由于两种方式对于资源的要求和耗时的不同，口播回复在资源更充足的旗舰版上主推，其余版本主要采用文本展示回复的形式。具体的问答示例如下：
 
-<figure class="publication-figure figure-landscape" id="blog-figure-1"><div class="figure-heading"><span class="figure-label">图 1</span><button aria-label="放大查看：图 1" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="商品问答示例" decoding="async" height="2337" loading="lazy" src="../llm-barrage-interaction/images/figure-1eb3c62f523b.png" width="1080"/></div><figcaption class="publication-caption">商品问答示例</figcaption></figure>
+<figure class="publication-figure figure-portrait" id="blog-figure-1" style="--figure-ratio: 0.46213094; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 1</span><button aria-label="放大查看：图 1" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="商品问答示例" decoding="async" height="2337" loading="lazy" src="../llm-barrage-interaction/images/figure-1eb3c62f523b.png" width="1080"/></div><figcaption class="publication-caption">商品问答示例</figcaption></figure>
 
-<figure class="publication-figure figure-landscape" id="blog-figure-2"><div class="figure-heading"><span class="figure-label">图 2</span><button aria-label="放大查看：图 2" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="闲聊示例" decoding="async" height="2337" loading="lazy" src="../llm-barrage-interaction/images/figure-f5955def29cd.png" width="1080"/></div><figcaption class="publication-caption">闲聊示例</figcaption></figure>
+<figure class="publication-figure figure-portrait" id="blog-figure-2" style="--figure-ratio: 0.46213094; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 2</span><button aria-label="放大查看：图 2" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="闲聊示例" decoding="async" height="2337" loading="lazy" src="../llm-barrage-interaction/images/figure-f5955def29cd.png" width="1080"/></div><figcaption class="publication-caption">闲聊示例</figcaption></figure>
 
-<figure class="publication-figure figure-landscape" id="blog-figure-3"><div class="figure-heading"><span class="figure-label">图 3</span><button aria-label="放大查看：图 3" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="商品推荐示例" decoding="async" height="2337" loading="lazy" src="../llm-barrage-interaction/images/figure-26c09ff179ed.png" width="1080"/></div><figcaption class="publication-caption">商品推荐示例</figcaption></figure>
+<figure class="publication-figure figure-portrait" id="blog-figure-3" style="--figure-ratio: 0.46213094; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 3</span><button aria-label="放大查看：图 3" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="商品推荐示例" decoding="async" height="2337" loading="lazy" src="../llm-barrage-interaction/images/figure-26c09ff179ed.png" width="1080"/></div><figcaption class="publication-caption">商品推荐示例</figcaption></figure>
 
 ## 互动架构总览
 
-<figure class="publication-figure figure-landscape" id="blog-figure-4"><div class="figure-heading"><span class="figure-label">图 4</span><button aria-label="放大查看：图 4" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="弹幕互动工作流：意图与实体先确定检索范围，再进入回复生成。" decoding="async" height="515" loading="lazy" src="../llm-barrage-interaction/images/figure-92603a48521c.png" width="1080"/></div><figcaption class="publication-caption">弹幕互动工作流：意图与实体先确定检索范围，再进入回复生成。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-4" style="--figure-ratio: 2.09708738; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 4</span><button aria-label="放大查看：图 4" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="弹幕互动工作流：意图与实体先确定检索范围，再进入回复生成。" decoding="async" height="515" loading="lazy" src="../llm-barrage-interaction/images/figure-92603a48521c.png" width="1080"/></div><figcaption class="publication-caption">弹幕互动工作流：意图与实体先确定检索范围，再进入回复生成。</figcaption></figure>
 
 互动整体架构上主要包含以下模块：
 
@@ -49,7 +49,7 @@
 
 ### 多轮互动架构
 
-<figure class="publication-figure figure-landscape" id="blog-figure-5"><div class="figure-heading"><span class="figure-label">图 5</span><button aria-label="放大查看：图 5" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="多轮互动中的上下文流转。" decoding="async" height="628" loading="lazy" src="../llm-barrage-interaction/images/figure-385eb43e3f0f.png" width="722"/></div><figcaption class="publication-caption">多轮互动中的上下文流转。</figcaption></figure>
+<figure class="publication-figure figure-natural" id="blog-figure-5" style="--figure-ratio: 1.14968153; --figure-native-width: 722px;"><div class="figure-heading"><span class="figure-label">图 5</span><button aria-label="放大查看：图 5" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="多轮互动中的上下文流转。" decoding="async" height="628" loading="lazy" src="../llm-barrage-interaction/images/figure-385eb43e3f0f.png" width="722"/></div><figcaption class="publication-caption">多轮互动中的上下文流转。</figcaption></figure>
 
 - 在每轮对话开始前，绿色框中内容会被输入到意图识别模型中进行意图识别。
 - 确认意图后，会根据意图决定检索方式以及系统指令。
@@ -57,7 +57,7 @@
 
 #### 意图分类
 
-<figure class="publication-figure figure-landscape" id="blog-figure-6"><div class="figure-heading"><span class="figure-label">图 6</span><button aria-label="放大查看：图 6" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="业务意图及其对应的处理分支。" decoding="async" height="372" loading="lazy" src="../llm-barrage-interaction/images/figure-ffd9170fc0ec.png" width="1080"/></div><figcaption class="publication-caption">业务意图及其对应的处理分支。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-6" style="--figure-ratio: 2.90322581; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 6</span><button aria-label="放大查看：图 6" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="业务意图及其对应的处理分支。" decoding="async" height="372" loading="lazy" src="../llm-barrage-interaction/images/figure-ffd9170fc0ec.png" width="1080"/></div><figcaption class="publication-caption">业务意图及其对应的处理分支。</figcaption></figure>
 
 - 意图类型经历过两次变更：
 
@@ -74,7 +74,7 @@
 
 ### 多轮意图识别模型
 
-<figure class="publication-figure figure-landscape" id="blog-figure-7"><div class="figure-heading"><span class="figure-label">图 7</span><button aria-label="放大查看：图 7" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="意图识别从单轮分类迁移到带直播间上下文的 LLM。" decoding="async" height="523" loading="lazy" src="../llm-barrage-interaction/images/figure-c8b91623c77e.png" width="1080"/></div><figcaption class="publication-caption">意图识别从单轮分类迁移到带直播间上下文的 LLM。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-7" style="--figure-ratio: 2.06500956; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 7</span><button aria-label="放大查看：图 7" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="意图识别从单轮分类迁移到带直播间上下文的 LLM。" decoding="async" height="523" loading="lazy" src="../llm-barrage-interaction/images/figure-c8b91623c77e.png" width="1080"/></div><figcaption class="publication-caption">意图识别从单轮分类迁移到带直播间上下文的 LLM。</figcaption></figure>
 
 - 单轮意图识别模型使用观众弹幕作为意图识别模型的输入，使用BERT进行序列分类，输出意图label\_id。
 - 多轮意图识别使用直播间讲品、历史对话和观众弹幕作为意图识别模型的输入，使用LLM进行分类，直接输出意图label。
@@ -138,7 +138,7 @@ Good Case分析
   - 商品属性（2匹/39码/iPhone15）
   - 链接号（107号/39号）
 
-<figure class="publication-figure figure-landscape" id="blog-figure-8"><div class="figure-heading"><span class="figure-label">图 8</span><button aria-label="放大查看：图 8" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="实体解析输入与结构化输出。" decoding="async" height="508" loading="lazy" src="../llm-barrage-interaction/images/figure-fa5ffaedbb15.png" width="1080"/></div><figcaption class="publication-caption">实体解析输入与结构化输出。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-8" style="--figure-ratio: 2.12598425; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 8</span><button aria-label="放大查看：图 8" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="实体解析输入与结构化输出。" decoding="async" height="508" loading="lazy" src="../llm-barrage-interaction/images/figure-fa5ffaedbb15.png" width="1080"/></div><figcaption class="publication-caption">实体解析输入与结构化输出。</figcaption></figure>
 
 ### 训练数据
 
@@ -164,7 +164,7 @@ Good Case分析
 
 我们使用DeepSeek-R1进行二阶段数据生成，先生成干扰类型，再根据干扰类型生成对话样本，有效提升数据多样性。
 
-<figure class="publication-figure figure-natural" id="blog-figure-9"><div class="figure-heading"><span class="figure-label">图 9</span><button aria-label="放大查看：图 9" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="用数值歧义样本区分商品参数与链接号。" decoding="async" height="292" loading="lazy" src="../llm-barrage-interaction/images/figure-16373a291666.png" width="494"/></div><figcaption class="publication-caption">用数值歧义样本区分商品参数与链接号。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-9" style="--figure-ratio: 1.69178082; --figure-native-width: 494px;"><div class="figure-heading"><span class="figure-label">图 9</span><button aria-label="放大查看：图 9" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="用数值歧义样本区分商品参数与链接号。" decoding="async" height="292" loading="lazy" src="../llm-barrage-interaction/images/figure-16373a291666.png" width="494"/></div><figcaption class="publication-caption">用数值歧义样本区分商品参数与链接号。</figcaption></figure>
 
 商品泛化
 
@@ -182,7 +182,7 @@ Good Case分析
 
 我们先人工标注一批商品，用DeepSeek-R1扩展商品池后再结合商品类目生成对话样本。
 
-<figure class="publication-figure figure-natural" id="blog-figure-10"><div class="figure-heading"><span class="figure-label">图 10</span><button aria-label="放大查看：图 10" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="商品泛化样本覆盖品牌、品类和规格层级。" decoding="async" height="482" loading="lazy" src="../llm-barrage-interaction/images/figure-4e025b93aef7.png" width="498"/></div><figcaption class="publication-caption">商品泛化样本覆盖品牌、品类和规格层级。</figcaption></figure>
+<figure class="publication-figure figure-natural" id="blog-figure-10" style="--figure-ratio: 1.03319502; --figure-native-width: 498px;"><div class="figure-heading"><span class="figure-label">图 10</span><button aria-label="放大查看：图 10" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="商品泛化样本覆盖品牌、品类和规格层级。" decoding="async" height="482" loading="lazy" src="../llm-barrage-interaction/images/figure-4e025b93aef7.png" width="498"/></div><figcaption class="publication-caption">商品泛化样本覆盖品牌、品类和规格层级。</figcaption></figure>
 
 历史噪声
 
@@ -197,7 +197,7 @@ Good Case分析
 
 我们使用DeepSeek-R1先生成存在不同问题类型的商品对，再根据商品对生成对话样本。
 
-<figure class="publication-figure figure-natural" id="blog-figure-11"><div class="figure-heading"><span class="figure-label">图 11</span><button aria-label="放大查看：图 11" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="历史噪声与商品名称扰动的数据构建。" decoding="async" height="292" loading="lazy" src="../llm-barrage-interaction/images/figure-ff72febd7e73.png" width="494"/></div><figcaption class="publication-caption">历史噪声与商品名称扰动的数据构建。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-11" style="--figure-ratio: 1.69178082; --figure-native-width: 494px;"><div class="figure-heading"><span class="figure-label">图 11</span><button aria-label="放大查看：图 11" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="历史噪声与商品名称扰动的数据构建。" decoding="async" height="292" loading="lazy" src="../llm-barrage-interaction/images/figure-ff72febd7e73.png" width="494"/></div><figcaption class="publication-caption">历史噪声与商品名称扰动的数据构建。</figcaption></figure>
 
 ### 实验&case分析
 
@@ -205,7 +205,7 @@ Good Case分析
 
 评测指标：计算预测item和实际item字符串2-gram的Jaccard相似度，正确阈值设置为0.7，最终指标使用accuracy。
 
-<figure class="publication-figure figure-landscape" id="blog-figure-12"><div class="figure-heading"><span class="figure-label">图 12</span><button aria-label="放大查看：图 12" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="实体解析使用字符串 2-gram Jaccard 相似度评估。" decoding="async" height="264" loading="lazy" src="../llm-barrage-interaction/images/figure-45a61484792f.png" width="1080"/></div><figcaption class="publication-caption">实体解析使用字符串 2-gram Jaccard 相似度评估。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-12" style="--figure-ratio: 4.09090909; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 12</span><button aria-label="放大查看：图 12" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="实体解析使用字符串 2-gram Jaccard 相似度评估。" decoding="async" height="264" loading="lazy" src="../llm-barrage-interaction/images/figure-45a61484792f.png" width="1080"/></div><figcaption class="publication-caption">实体解析使用字符串 2-gram Jaccard 相似度评估。</figcaption></figure>
 
 - <img alt="原文图 19" class="inline-equation" decoding="async" height="23" loading="lazy" src="../llm-barrage-interaction/images/figure-9cc4c1a4bc85.png" width="47"/>表示字符串 S 的 2-gram 集合
 
@@ -228,7 +228,7 @@ Good Case分析
 
 ## 商品信息检索模块
 
-<figure class="publication-figure figure-landscape" id="blog-figure-13"><div class="figure-heading"><span class="figure-label">图 13</span><button aria-label="放大查看：图 13" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="商品库实时同步，以及语义召回与词频排序。" decoding="async" height="798" loading="lazy" src="../llm-barrage-interaction/images/figure-a6c40beabfaa.png" width="1080"/></div><figcaption class="publication-caption">商品库实时同步，以及语义召回与词频排序。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-13" style="--figure-ratio: 1.35338346; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 13</span><button aria-label="放大查看：图 13" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="商品库实时同步，以及语义召回与词频排序。" decoding="async" height="798" loading="lazy" src="../llm-barrage-interaction/images/figure-a6c40beabfaa.png" width="1080"/></div><figcaption class="publication-caption">商品库实时同步，以及语义召回与词频排序。</figcaption></figure>
 
 - 每次检索宝贝口袋商品时，首先和实时宝贝口袋商品进行同步，输入商品信息，使用BERT计算上下文向量，新增向量库中没有的向量，剔除不存在于宝贝口袋的商品向量。每一条向量对应一个itemId。
 - 同步完实时宝贝口袋后，使用BERT计算查询向量，找到相似度最高的商品后，再使用商品信息和弹幕信息进行BM25在词频程度上进行精排，最后根据词频-语义混合过滤得到最终的检索结果。以商品信息列表的形式返回。
@@ -266,7 +266,7 @@ Good Case分析
 
 ### 互动LLM模型训练数据
 
-<figure class="publication-figure figure-landscape" id="blog-figure-14"><div class="figure-heading"><span class="figure-label">图 14</span><button aria-label="放大查看：图 14" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="单轮与多轮互动模式的上下文差异。" decoding="async" height="784" loading="lazy" src="../llm-barrage-interaction/images/figure-8b5a4b0b6530.png" width="1080"/></div><figcaption class="publication-caption">单轮与多轮互动模式的上下文差异。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-14" style="--figure-ratio: 1.37755102; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 14</span><button aria-label="放大查看：图 14" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="单轮与多轮互动模式的上下文差异。" decoding="async" height="784" loading="lazy" src="../llm-barrage-interaction/images/figure-8b5a4b0b6530.png" width="1080"/></div><figcaption class="publication-caption">单轮与多轮互动模式的上下文差异。</figcaption></figure>
 
 | 意图 | 数据类型 | 数据数量 | 意图 | 数据类型 | 数据数量 |
 | --- | --- | --- | --- | --- | --- |

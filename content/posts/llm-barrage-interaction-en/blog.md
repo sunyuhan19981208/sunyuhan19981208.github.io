@@ -9,7 +9,7 @@ Replies appear as chat text or pass through TTS and lip synchronization for the 
 
 ## Comment processing {#what-happens-to-one-comment}
 
-<figure class="publication-figure figure-landscape" id="blog-figure-1"><div class="figure-heading"><span class="figure-label">Figure 1</span><button aria-label="Enlarge Figure 1" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="The interaction workflow: intent and entities determine retrieval before response generation." decoding="async" height="515" loading="lazy" src="../llm-barrage-interaction/images/figure-92603a48521c.png" width="1080"/></div><figcaption class="publication-caption">The interaction workflow: intent and entities determine retrieval before response generation.</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-1" style="--figure-ratio: 2.09708738; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">Figure 1</span><button aria-label="Enlarge Figure 1" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="The interaction workflow: intent and entities determine retrieval before response generation." decoding="async" height="515" loading="lazy" src="../llm-barrage-interaction/images/figure-92603a48521c.png" width="1080"/></div><figcaption class="publication-caption">The interaction workflow: intent and entities determine retrieval before response generation.</figcaption></figure>
 
 The interaction pipeline includes the following components:
 
@@ -38,7 +38,7 @@ Intent recognition now receives live-room products, history, and the current com
 
 ### Multi-turn interaction architecture
 
-<figure class="publication-figure figure-landscape" id="blog-figure-2"><div class="figure-heading"><span class="figure-label">Figure 2</span><button aria-label="Enlarge Figure 2" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Context flow across turns." decoding="async" height="628" loading="lazy" src="../llm-barrage-interaction/images/figure-385eb43e3f0f.png" width="722"/></div><figcaption class="publication-caption">Context flow across turns.</figcaption></figure>
+<figure class="publication-figure figure-natural" id="blog-figure-2" style="--figure-ratio: 1.14968153; --figure-native-width: 722px;"><div class="figure-heading"><span class="figure-label">Figure 2</span><button aria-label="Enlarge Figure 2" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Context flow across turns." decoding="async" height="628" loading="lazy" src="../llm-barrage-interaction/images/figure-385eb43e3f0f.png" width="722"/></div><figcaption class="publication-caption">Context flow across turns.</figcaption></figure>
 
 - Before each turn, the information in the green boxes is passed to the intent model.
 - The recognized intent determines retrieval behavior and system instructions.
@@ -46,7 +46,7 @@ Intent recognition now receives live-room products, history, and the current com
 
 ### Intent categories
 
-<figure class="publication-figure figure-landscape" id="blog-figure-3"><div class="figure-heading"><span class="figure-label">Figure 3</span><button aria-label="Enlarge Figure 3" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Business intents and their downstream routes." decoding="async" height="372" loading="lazy" src="../llm-barrage-interaction/images/figure-ffd9170fc0ec.png" width="1080"/></div><figcaption class="publication-caption">Business intents and their downstream routes.</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-3" style="--figure-ratio: 2.90322581; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">Figure 3</span><button aria-label="Enlarge Figure 3" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Business intents and their downstream routes." decoding="async" height="372" loading="lazy" src="../llm-barrage-interaction/images/figure-ffd9170fc0ec.png" width="1080"/></div><figcaption class="publication-caption">Business intents and their downstream routes.</figcaption></figure>
 
 The intent taxonomy changed twice:
 
@@ -63,7 +63,7 @@ The intent taxonomy changed twice:
 
 ### LLM-based intent recognition {#why-we-moved-to-an-llm-with-context}
 
-<figure class="publication-figure figure-landscape" id="blog-figure-4"><div class="figure-heading"><span class="figure-label">Figure 4</span><button aria-label="Enlarge Figure 4" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Moving from single-turn classification to an LLM with live-room context." decoding="async" height="523" loading="lazy" src="../llm-barrage-interaction/images/figure-c8b91623c77e.png" width="1080"/></div><figcaption class="publication-caption">Moving from single-turn classification to an LLM with live-room context.</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-4" style="--figure-ratio: 2.06500956; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">Figure 4</span><button aria-label="Enlarge Figure 4" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Moving from single-turn classification to an LLM with live-room context." decoding="async" height="523" loading="lazy" src="../llm-barrage-interaction/images/figure-c8b91623c77e.png" width="1080"/></div><figcaption class="publication-caption">Moving from single-turn classification to an LLM with live-room context.</figcaption></figure>
 
 - The single-turn model uses the current comment for BERT sequence classification and outputs an intent `label_id`.
 - The multi-turn model uses the current product, dialogue history, and comment as input to an LLM and directly generates the intent label.
@@ -127,7 +127,7 @@ The core challenges include history dependence, numerical interference, and gene
 - Product attributes, such as 2 HP, size 39, or iPhone15.
 - Item-link numbers, such as 107 or 39.
 
-<figure class="publication-figure figure-landscape" id="blog-figure-5"><div class="figure-heading"><span class="figure-label">Figure 5</span><button aria-label="Enlarge Figure 5" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Entity-parser inputs and structured outputs." decoding="async" height="508" loading="lazy" src="../llm-barrage-interaction/images/figure-fa5ffaedbb15.png" width="1080"/></div><figcaption class="publication-caption">Entity-parser inputs and structured outputs.</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-5" style="--figure-ratio: 2.12598425; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">Figure 5</span><button aria-label="Enlarge Figure 5" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Entity-parser inputs and structured outputs." decoding="async" height="508" loading="lazy" src="../llm-barrage-interaction/images/figure-fa5ffaedbb15.png" width="1080"/></div><figcaption class="publication-caption">Entity-parser inputs and structured outputs.</figcaption></figure>
 
 ### Training data
 
@@ -153,7 +153,7 @@ Numbers elsewhere in the conversation can be mistaken for item links. We improve
 
 We use two-stage DeepSeek-R1 generation: first generate the interference type, then generate a dialogue exhibiting it. This improves diversity.
 
-<figure class="publication-figure figure-natural" id="blog-figure-6"><div class="figure-heading"><span class="figure-label">Figure 6</span><button aria-label="Enlarge Figure 6" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Numerical-ambiguity examples separate product specifications from link IDs." decoding="async" height="292" loading="lazy" src="../llm-barrage-interaction/images/figure-16373a291666.png" width="494"/></div><figcaption class="publication-caption">Numerical-ambiguity examples separate product specifications from link IDs.</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-6" style="--figure-ratio: 1.69178082; --figure-native-width: 494px;"><div class="figure-heading"><span class="figure-label">Figure 6</span><button aria-label="Enlarge Figure 6" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Numerical-ambiguity examples separate product specifications from link IDs." decoding="async" height="292" loading="lazy" src="../llm-barrage-interaction/images/figure-16373a291666.png" width="494"/></div><figcaption class="publication-caption">Numerical-ambiguity examples separate product specifications from link IDs.</figcaption></figure>
 
 #### Product generalization
 
@@ -171,7 +171,7 @@ We generate three kinds of generalization:
 
 We manually annotate an initial product set, expand the pool with DeepSeek-R1, and generate dialogues using product categories.
 
-<figure class="publication-figure figure-natural" id="blog-figure-7"><div class="figure-heading"><span class="figure-label">Figure 7</span><button aria-label="Enlarge Figure 7" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Generalization examples cover brands, categories, and specifications." decoding="async" height="482" loading="lazy" src="../llm-barrage-interaction/images/figure-4e025b93aef7.png" width="498"/></div><figcaption class="publication-caption">Generalization examples cover brands, categories, and specifications.</figcaption></figure>
+<figure class="publication-figure figure-natural" id="blog-figure-7" style="--figure-ratio: 1.03319502; --figure-native-width: 498px;"><div class="figure-heading"><span class="figure-label">Figure 7</span><button aria-label="Enlarge Figure 7" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Generalization examples cover brands, categories, and specifications." decoding="async" height="482" loading="lazy" src="../llm-barrage-interaction/images/figure-4e025b93aef7.png" width="498"/></div><figcaption class="publication-caption">Generalization examples cover brands, categories, and specifications.</figcaption></figure>
 
 #### Historical noise
 
@@ -186,7 +186,7 @@ A clearly named historical product can override the item in the current comment.
 
 DeepSeek-R1 first generates product pairs exhibiting these issues, then generates corresponding dialogues.
 
-<figure class="publication-figure figure-natural" id="blog-figure-8"><div class="figure-heading"><span class="figure-label">Figure 8</span><button aria-label="Enlarge Figure 8" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Constructing examples with historical noise and perturbed product names." decoding="async" height="292" loading="lazy" src="../llm-barrage-interaction/images/figure-ff72febd7e73.png" width="494"/></div><figcaption class="publication-caption">Constructing examples with historical noise and perturbed product names.</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-8" style="--figure-ratio: 1.69178082; --figure-native-width: 494px;"><div class="figure-heading"><span class="figure-label">Figure 8</span><button aria-label="Enlarge Figure 8" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Constructing examples with historical noise and perturbed product names." decoding="async" height="292" loading="lazy" src="../llm-barrage-interaction/images/figure-ff72febd7e73.png" width="494"/></div><figcaption class="publication-caption">Constructing examples with historical noise and perturbed product names.</figcaption></figure>
 
 ### Evaluation and error analysis {#how-we-score-a-parse-and-inspect-its-errors}
 
@@ -194,7 +194,7 @@ Training: LoRA fine-tuning of a 7B base model.
 
 Evaluation: compute Jaccard similarity between the predicted and true product strings' character 2-gram sets. A similarity of at least 0.7 counts as correct; report accuracy.
 
-<figure class="publication-figure figure-landscape" id="blog-figure-9"><div class="figure-heading"><span class="figure-label">Figure 9</span><button aria-label="Enlarge Figure 9" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Entity parsing is evaluated using string 2-gram Jaccard similarity." decoding="async" height="264" loading="lazy" src="../llm-barrage-interaction/images/figure-45a61484792f.png" width="1080"/></div><figcaption class="publication-caption">Entity parsing is evaluated using string 2-gram Jaccard similarity.</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-9" style="--figure-ratio: 4.09090909; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">Figure 9</span><button aria-label="Enlarge Figure 9" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Entity parsing is evaluated using string 2-gram Jaccard similarity." decoding="async" height="264" loading="lazy" src="../llm-barrage-interaction/images/figure-45a61484792f.png" width="1080"/></div><figcaption class="publication-caption">Entity parsing is evaluated using string 2-gram Jaccard similarity.</figcaption></figure>
 
 - <img alt="Jaccard 2-gram notation" class="inline-equation" decoding="async" height="23" loading="lazy" src="../llm-barrage-interaction/images/figure-9cc4c1a4bc85.png" width="47"/> denotes the set of 2-grams of string S.
 
@@ -213,7 +213,7 @@ Evaluation: compute Jaccard similarity between the predicted and true product st
 
 ## Product retrieval {#keeping-retrieval-tied-to-the-live-catalog}
 
-<figure class="publication-figure figure-landscape" id="blog-figure-10"><div class="figure-heading"><span class="figure-label">Figure 10</span><button aria-label="Enlarge Figure 10" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Live catalog synchronization, semantic retrieval, and lexical ranking." decoding="async" height="798" loading="lazy" src="../llm-barrage-interaction/images/figure-a6c40beabfaa.png" width="1080"/></div><figcaption class="publication-caption">Live catalog synchronization, semantic retrieval, and lexical ranking.</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-10" style="--figure-ratio: 1.35338346; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">Figure 10</span><button aria-label="Enlarge Figure 10" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Live catalog synchronization, semantic retrieval, and lexical ranking." decoding="async" height="798" loading="lazy" src="../llm-barrage-interaction/images/figure-a6c40beabfaa.png" width="1080"/></div><figcaption class="publication-caption">Live catalog synchronization, semantic retrieval, and lexical ranking.</figcaption></figure>
 
 - Before searching, synchronize with the live product list. Compute BERT context embeddings, add missing vectors, and remove vectors for products no longer available. Each vector corresponds to an `itemId`.
 - After catalog synchronization, BERT retrieves semantic candidates and BM25 adds a lexical check against product text and the comment. We combine both signals in the final filter. This helps short queries, where a category word or specification can matter more than overall embedding similarity.
@@ -247,7 +247,7 @@ Evaluation: compute Jaccard similarity between the predicted and true product st
 
 ### Response-model training data {#where-the-response-data-comes-from}
 
-<figure class="publication-figure figure-landscape" id="blog-figure-11"><div class="figure-heading"><span class="figure-label">Figure 11</span><button aria-label="Enlarge Figure 11" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Context differences between single-turn and multi-turn interaction." decoding="async" height="784" loading="lazy" src="../llm-barrage-interaction/images/figure-8b5a4b0b6530.png" width="1080"/></div><figcaption class="publication-caption">Context differences between single-turn and multi-turn interaction.</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-11" style="--figure-ratio: 1.37755102; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">Figure 11</span><button aria-label="Enlarge Figure 11" class="figure-expand" type="button">View figure ↗</button></div><div class="figure-media"><img alt="Context differences between single-turn and multi-turn interaction." decoding="async" height="784" loading="lazy" src="../llm-barrage-interaction/images/figure-8b5a4b0b6530.png" width="1080"/></div><figcaption class="publication-caption">Context differences between single-turn and multi-turn interaction.</figcaption></figure>
 
 | Intent | Data type | Examples |
 | --- | --- | --- |

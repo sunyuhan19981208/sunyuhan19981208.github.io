@@ -12,7 +12,7 @@
 
 ### 业务场景介绍
 
-<figure class="publication-figure figure-landscape" id="blog-figure-1"><div class="figure-heading"><span class="figure-label">图 1</span><button aria-label="放大查看：图 1" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="数字人对弹幕进行文本与口播回复。" decoding="async" height="2072" loading="lazy" src="../agenticrl/images/figure-fba13ebfdc1f.png" width="1012"/></div><figcaption class="publication-caption">数字人对弹幕进行文本与口播回复。</figcaption></figure>
+<figure class="publication-figure figure-portrait" id="blog-figure-1" style="--figure-ratio: 0.48841699; --figure-native-width: 1012px;"><div class="figure-heading"><span class="figure-label">图 1</span><button aria-label="放大查看：图 1" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="数字人对弹幕进行文本与口播回复。" decoding="async" height="2072" loading="lazy" src="../agenticrl/images/figure-fba13ebfdc1f.png" width="1012"/></div><figcaption class="publication-caption">数字人对弹幕进行文本与口播回复。</figcaption></figure>
 
 - 观众在数字人直播间发送弹幕时，数字人主播会基于直播间商品信息、商家预设问答对等信息对观众进行弹幕和口播的回复；
 - 我们的算法在这个场景下控制数字人主播对观众的互动行为，包括要回复什么、要不要调整讲品顺序到观众想听的商品等。
@@ -35,9 +35,9 @@
 - 决策域：单次死板分类  →  多次按需工具调用与自我纠错（反思机制）
 - 执行域：单意图话术  →  多模态响应（调图、调顺序、融合讲解文案）
 
-<figure class="publication-figure figure-landscape" id="blog-figure-2"><div class="figure-heading"><span class="figure-label">图 2</span><button aria-label="放大查看：图 2" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="原 Workflow 架构" decoding="async" height="458" loading="lazy" src="../agenticrl/images/figure-57884a1eaf5c.png" width="1080"/></div><figcaption class="publication-caption">原 Workflow 架构</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-2" style="--figure-ratio: 2.35807860; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 2</span><button aria-label="放大查看：图 2" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="原 Workflow 架构" decoding="async" height="458" loading="lazy" src="../agenticrl/images/figure-57884a1eaf5c.png" width="1080"/></div><figcaption class="publication-caption">原 Workflow 架构</figcaption></figure>
 
-<figure class="publication-figure figure-landscape" id="blog-figure-3"><div class="figure-heading"><span class="figure-label">图 3</span><button aria-label="放大查看：图 3" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Agentic 架构" decoding="async" height="586" loading="lazy" src="../agenticrl/images/figure-526821087071.png" width="1080"/></div><figcaption class="publication-caption">Agentic 架构</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-3" style="--figure-ratio: 1.84300341; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 3</span><button aria-label="放大查看：图 3" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Agentic 架构" decoding="async" height="586" loading="lazy" src="../agenticrl/images/figure-526821087071.png" width="1080"/></div><figcaption class="publication-caption">Agentic 架构</figcaption></figure>
 
 - 为了让大家更好的了解我们的agent的执行流程，这里给出一个，Agent 完整 trajectory 的示例：
 
@@ -67,17 +67,17 @@
 
 - 通用优势
 
-<figure class="publication-figure figure-landscape" id="blog-figure-4"><div class="figure-heading"><span class="figure-label">图 4</span><button aria-label="放大查看：图 4" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Workflow 与 Agentic 架构在交互行为上的对比。" decoding="async" height="1048" loading="lazy" src="../agenticrl/images/figure-361c075313bd.png" width="1080"/></div><figcaption class="publication-caption">Workflow 与 Agentic 架构在交互行为上的对比。</figcaption></figure>
+<figure class="publication-figure figure-natural" id="blog-figure-4" style="--figure-ratio: 1.03053435; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 4</span><button aria-label="放大查看：图 4" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Workflow 与 Agentic 架构在交互行为上的对比。" decoding="async" height="1048" loading="lazy" src="../agenticrl/images/figure-361c075313bd.png" width="1080"/></div><figcaption class="publication-caption">Workflow 与 Agentic 架构在交互行为上的对比。</figcaption></figure>
 
 - 直播特色优势
 
 - 支持多弹幕回复：得益于 Agentic 架构的升级，数字人互动能够支持高并发自适应工具调用与多维信息逻辑聚合，从而将碎片化的用户提问转化为结构化、高质量的统一回复。因此面对刷屏提问，Agent 能一脑多用，一次性汇总回复多个不同用户的商品问题（补贴政策+赠品详情+物流时效等）。
 
-<figure class="publication-figure figure-landscape" id="blog-figure-5"><div class="figure-heading"><span class="figure-label">图 5</span><button aria-label="放大查看：图 5" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="将多条弹幕的问题聚合后统一回复。" decoding="async" height="606" loading="lazy" src="../agenticrl/images/figure-72d67b403a61.png" width="1080"/></div><figcaption class="publication-caption">将多条弹幕的问题聚合后统一回复。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-5" style="--figure-ratio: 1.78217822; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 5</span><button aria-label="放大查看：图 5" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="将多条弹幕的问题聚合后统一回复。" decoding="async" height="606" loading="lazy" src="../agenticrl/images/figure-72d67b403a61.png" width="1080"/></div><figcaption class="publication-caption">将多条弹幕的问题聚合后统一回复。</figcaption></figure>
 
 - 融合文案信息回复：直播间用户问题往往与直播正在讲解的内容高度相关。得益于 Agentic 架构的灵活性和全局上下文感知能力，我们能够实时感知当前数字人口播文案，结合文案上下文更深刻地理解用户真实意图并给出更准确的回复。
 
-<figure class="publication-figure figure-landscape" id="blog-figure-6"><div class="figure-heading"><span class="figure-label">图 6</span><button aria-label="放大查看：图 6" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="将当前讲解文案作为互动上下文。" decoding="async" height="571" loading="lazy" src="../agenticrl/images/figure-e059d6809841.png" width="1080"/></div><figcaption class="publication-caption">将当前讲解文案作为互动上下文。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-6" style="--figure-ratio: 1.89141856; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 6</span><button aria-label="放大查看：图 6" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="将当前讲解文案作为互动上下文。" decoding="async" height="571" loading="lazy" src="../agenticrl/images/figure-e059d6809841.png" width="1080"/></div><figcaption class="publication-caption">将当前讲解文案作为互动上下文。</figcaption></figure>
 
 ### 模型优化：AgentTuning与RLVR
 
@@ -90,7 +90,7 @@
 
 Agent 具备多轮反思机制，会带来额外的反思时间开销，这在数字人互动中带来极大的延迟挑战。我们通过 AgentTuning 蒸馏的方式使得小模型具备接近千亿参数大模型的互动 Agent 的自主规划、工具调用、反思决策能力。
 
-<figure class="publication-figure figure-landscape" id="blog-figure-7"><div class="figure-heading"><span class="figure-label">图 7</span><button aria-label="放大查看：图 7" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="将教师轨迹中的工具调用与最终回复分别蒸馏。" decoding="async" height="603" loading="lazy" src="../agenticrl/images/figure-9a1f6e0128ef.png" width="1080"/></div><figcaption class="publication-caption">将教师轨迹中的工具调用与最终回复分别蒸馏。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-7" style="--figure-ratio: 1.79104478; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 7</span><button aria-label="放大查看：图 7" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="将教师轨迹中的工具调用与最终回复分别蒸馏。" decoding="async" height="603" loading="lazy" src="../agenticrl/images/figure-9a1f6e0128ef.png" width="1080"/></div><figcaption class="publication-caption">将教师轨迹中的工具调用与最终回复分别蒸馏。</figcaption></figure>
 
 - 教师模型在 Agent 推理过程中与环境进行多轮交互，采样出完整的 agent 执行 trajectory，其中，我们将大模型的工具调用及回复能力分别蒸馏至两个 Qwen3-30B-A3B 的小模型中；
 - 为了追求低延迟，学生模型均采用 Instruct 模型，在蒸馏时剔除掉了教师模型的思考部分序列：
@@ -102,7 +102,7 @@ Agent 具备多轮反思机制，会带来额外的反思时间开销，这在�
 
 AgentTuning 训练后的模型已具备较优秀的自主规划、工具调用和反思决策能力，但由于训练为监督学习范式，模型回复的事实正确性和帮助性仍有不少优化空间。我们以 AgentTuning 后的模型作为基模型对其中的回复模型进行强化学习训练，对最终回复使用正确性、帮助性以及长度奖励进行 GRPO 强化学习。目的是直接在回复阶段优化正确性、帮助性，降低幻觉风险并拟合我们希望引导的偏好，最终产出满足上线条件的 Agent 链路模型。
 
-<figure class="publication-figure figure-landscape" id="blog-figure-8"><div class="figure-heading"><span class="figure-label">图 8</span><button aria-label="放大查看：图 8" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="固定工具链前缀，仅优化最终回复的 RLVR。" decoding="async" height="603" loading="lazy" src="../agenticrl/images/figure-827d2e0e6f54.jpeg" width="1080"/></div><figcaption class="publication-caption">固定工具链前缀，仅优化最终回复的 RLVR。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-8" style="--figure-ratio: 1.79104478; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 8</span><button aria-label="放大查看：图 8" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="固定工具链前缀，仅优化最终回复的 RLVR。" decoding="async" height="603" loading="lazy" src="../agenticrl/images/figure-827d2e0e6f54.jpeg" width="1080"/></div><figcaption class="publication-caption">固定工具链前缀，仅优化最终回复的 RLVR。</figcaption></figure>
 
 - 输入数据为教师模型预先打标好的工具调用链，对于一条前缀工具调用链模型 rollout 出多条回复组成一组；
 - 对于每个回复进行事实正确性和帮助性的打分（可以参考 section 2.3.3），并在组内计算均值与标准差算出组内优势，根据优势计算出 loss 对模型进行优化；
@@ -115,7 +115,7 @@ AgentTuning 训练后的模型已具备较优秀的自主规划、工具调用�
 
 #### 评测指标
 
-<figure class="publication-figure figure-landscape" id="blog-figure-9"><div class="figure-heading"><span class="figure-label">图 9</span><button aria-label="放大查看：图 9" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="回复正确性与帮助性的评测口径。" decoding="async" height="450" loading="lazy" src="../agenticrl/images/figure-2398e76c7bb3.png" width="1080"/></div><figcaption class="publication-caption">回复正确性与帮助性的评测口径。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-9" style="--figure-ratio: 2.40000000; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 9</span><button aria-label="放大查看：图 9" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="回复正确性与帮助性的评测口径。" decoding="async" height="450" loading="lazy" src="../agenticrl/images/figure-2398e76c7bb3.png" width="1080"/></div><figcaption class="publication-caption">回复正确性与帮助性的评测口径。</figcaption></figure>
 
 #### 测评数据集
 
@@ -123,7 +123,7 @@ AgentTuning 训练后的模型已具备较优秀的自主规划、工具调用�
 
 #### 模型优化效果
 
-<figure class="publication-figure figure-landscape" id="blog-figure-10"><div class="figure-heading"><span class="figure-label">图 10</span><button aria-label="放大查看：图 10" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="架构与模型优化后的离线回复质量对比。" decoding="async" height="432" loading="lazy" src="../agenticrl/images/figure-4d714dc120d8.png" width="1080"/></div><figcaption class="publication-caption">架构与模型优化后的离线回复质量对比。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-10" style="--figure-ratio: 2.50000000; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 10</span><button aria-label="放大查看：图 10" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="架构与模型优化后的离线回复质量对比。" decoding="async" height="432" loading="lazy" src="../agenticrl/images/figure-4d714dc120d8.png" width="1080"/></div><figcaption class="publication-caption">架构与模型优化后的离线回复质量对比。</figcaption></figure>
 
 可以看到 Agent 模型在互动回复的正确性和帮助性上对比 Workflow 方案有显著提升，同时也超过了顶尖开闭源模型在我们互动回复场景下的效果（Gemini-2.5-pro 和 Qwen3-235B-A22B），进一步也表明了我们自研 Agent 优化方案的有效性。
 
@@ -131,14 +131,14 @@ AgentTuning 训练后的模型已具备较优秀的自主规划、工具调用�
 
 - 人工对比：使用 Agent 线上流量在 workflow 服务上进行流量回放产出相同输入下的回复结果进行对比:
 
-<figure class="publication-figure figure-landscape" id="blog-figure-11"><div class="figure-heading"><span class="figure-label">图 11</span><button aria-label="放大查看：图 11" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="相同线上请求回放下的人工回复对比。" decoding="async" height="270" loading="lazy" src="../agenticrl/images/figure-8ab8ca4507d6.png" width="1080"/></div><figcaption class="publication-caption">相同线上请求回放下的人工回复对比。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-11" style="--figure-ratio: 4.00000000; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 11</span><button aria-label="放大查看：图 11" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="相同线上请求回放下的人工回复对比。" decoding="async" height="270" loading="lazy" src="../agenticrl/images/figure-8ab8ca4507d6.png" width="1080"/></div><figcaption class="publication-caption">相同线上请求回放下的人工回复对比。</figcaption></figure>
 
 - 延迟对比：耗时统计（单位：秒）
 
 - Agentic 架构采用全 Instruct 模型，原 Workflow 最终生成回复模型为 Thinking 模型，Agentic 架构由于前置已经执行了多次大模型推理决策，具有规划和工具选择能力，不再是一股脑的检索信息进行回复，最终生成模型不需要像 Workflow 那样为前置未知情况兜底；
 - 同时得益于之前延迟优化上所做的工作，不管是平均延迟还是 P99 长尾延迟都相较于 Workflow 大幅降低。
 
-<figure class="publication-figure figure-landscape" id="blog-figure-12"><div class="figure-heading"><span class="figure-label">图 12</span><button aria-label="放大查看：图 12" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Workflow 与 Agentic 架构的回复延迟对比。" decoding="async" height="473" loading="lazy" src="../agenticrl/images/figure-03b1f72a6de6.png" width="1080"/></div><figcaption class="publication-caption">Workflow 与 Agentic 架构的回复延迟对比。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-12" style="--figure-ratio: 2.28329810; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 12</span><button aria-label="放大查看：图 12" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Workflow 与 Agentic 架构的回复延迟对比。" decoding="async" height="473" loading="lazy" src="../agenticrl/images/figure-03b1f72a6de6.png" width="1080"/></div><figcaption class="publication-caption">Workflow 与 Agentic 架构的回复延迟对比。</figcaption></figure>
 
 ## Agentic RL实践
 
@@ -148,7 +148,7 @@ AgentTuning 训练后的模型已具备较优秀的自主规划、工具调用�
 
 ### 端到端Agentic RL方法
 
-<figure class="publication-figure figure-landscape" id="blog-figure-13"><div class="figure-heading"><span class="figure-label">图 13</span><button aria-label="放大查看：图 13" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="端到端 Agentic RL 的多轮工具交互与训练流程。" decoding="async" height="603" loading="lazy" src="../agenticrl/images/figure-df52e743cd22.jpeg" width="1080"/></div><figcaption class="publication-caption">端到端 Agentic RL 的多轮工具交互与训练流程。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-13" style="--figure-ratio: 1.79104478; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 13</span><button aria-label="放大查看：图 13" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="端到端 Agentic RL 的多轮工具交互与训练流程。" decoding="async" height="603" loading="lazy" src="../agenticrl/images/figure-df52e743cd22.jpeg" width="1080"/></div><figcaption class="publication-caption">端到端 Agentic RL 的多轮工具交互与训练流程。</figcaption></figure>
 
 Rollout 阶段：
 
@@ -198,11 +198,11 @@ Rollout 阶段：
 
 - 目前我们的互动 Multi-Agent RL 实现如下，人为的分为了工具调用模型以及回复（总结）模型，在训练中，工具调用模型仅优化工具调用部分，回复模型仅优化回复部分：
 
-<figure class="publication-figure figure-landscape" id="blog-figure-14"><div class="figure-heading"><span class="figure-label">图 14</span><button aria-label="放大查看：图 14" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="工具 Agent 与回复 Agent 共享环境、分别接收奖励。" decoding="async" height="372" loading="lazy" src="../agenticrl/images/figure-d8f26ee8a122.png" width="1080"/></div><figcaption class="publication-caption">工具 Agent 与回复 Agent 共享环境、分别接收奖励。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-14" style="--figure-ratio: 2.90322581; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 14</span><button aria-label="放大查看：图 14" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="工具 Agent 与回复 Agent 共享环境、分别接收奖励。" decoding="async" height="372" loading="lazy" src="../agenticrl/images/figure-d8f26ee8a122.png" width="1080"/></div><figcaption class="publication-caption">工具 Agent 与回复 Agent 共享环境、分别接收奖励。</figcaption></figure>
 
 - 工具调用模型在模拟的直播互动环境中进行多轮交互，得到 K 条 Agent 工具调用路径，工具调用阶段以获取回复规则作为结束标识，如果工具调用阶段未获取回复规则则不会产生回复；
 
-<figure class="publication-figure figure-landscape" id="blog-figure-15"><div class="figure-heading"><span class="figure-label">图 15</span><button aria-label="放大查看：图 15" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="工具调用模型与回复模型的协同 Rollout 和训练流程。" decoding="async" height="1025" loading="lazy" src="../agenticrl/images/figure-7eced5389703.png" width="1080"/></div><figcaption class="publication-caption">工具调用模型与回复模型的协同 Rollout 和训练流程。</figcaption></figure>
+<figure class="publication-figure figure-natural" id="blog-figure-15" style="--figure-ratio: 1.05365854; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 15</span><button aria-label="放大查看：图 15" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="工具调用模型与回复模型的协同 Rollout 和训练流程。" decoding="async" height="1025" loading="lazy" src="../agenticrl/images/figure-7eced5389703.png" width="1080"/></div><figcaption class="publication-caption">工具调用模型与回复模型的协同 Rollout 和训练流程。</figcaption></figure>
 
 Rollout阶段：
 
@@ -226,11 +226,11 @@ Rollout阶段：
 
 ### 奖励函数设计
 
-<figure class="publication-figure figure-landscape" id="blog-figure-16"><div class="figure-heading"><span class="figure-label">图 16</span><button aria-label="放大查看：图 16" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="工具调用模型与回复模型的奖励函数设计。" decoding="async" height="555" loading="lazy" src="../agenticrl/images/figure-ccf4faac74d8.png" width="1080"/></div><figcaption class="publication-caption">工具调用模型与回复模型的奖励函数设计。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-16" style="--figure-ratio: 1.94594595; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 16</span><button aria-label="放大查看：图 16" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="工具调用模型与回复模型的奖励函数设计。" decoding="async" height="555" loading="lazy" src="../agenticrl/images/figure-ccf4faac74d8.png" width="1080"/></div><figcaption class="publication-caption">工具调用模型与回复模型的奖励函数设计。</figcaption></figure>
 
 ### 模型训练效果
 
-<figure class="publication-figure figure-landscape" id="blog-figure-17"><div class="figure-heading"><span class="figure-label">图 17</span><button aria-label="放大查看：图 17" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="单 Agent 与 Multi-Agent RL 的训练效果对比。" decoding="async" height="765" loading="lazy" src="../agenticrl/images/figure-266baeef002c.png" width="1080"/></div><figcaption class="publication-caption">单 Agent 与 Multi-Agent RL 的训练效果对比。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-17" style="--figure-ratio: 1.41176471; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 17</span><button aria-label="放大查看：图 17" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="单 Agent 与 Multi-Agent RL 的训练效果对比。" decoding="async" height="765" loading="lazy" src="../agenticrl/images/figure-266baeef002c.png" width="1080"/></div><figcaption class="publication-caption">单 Agent 与 Multi-Agent RL 的训练效果对比。</figcaption></figure>
 
 - 图中使用相同的奖励对于单 Agent Agentic RL 和多 Agent Agentic RL 进行了训练实验，均使用 GRPO 作为模型优化算法：
 
@@ -244,7 +244,7 @@ Rollout阶段：
 
 ### 实验结果\*
 
-<figure class="publication-figure figure-landscape" id="blog-figure-18"><div class="figure-heading"><span class="figure-label">图 18</span><button aria-label="放大查看：图 18" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Multi-Agent RL 在正确性、帮助性和工具调用合理性上的实验结果。" decoding="async" height="474" loading="lazy" src="../agenticrl/images/figure-bb193e83747b.png" width="1080"/></div><figcaption class="publication-caption">Multi-Agent RL 在正确性、帮助性和工具调用合理性上的实验结果。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-18" style="--figure-ratio: 2.27848101; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 18</span><button aria-label="放大查看：图 18" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Multi-Agent RL 在正确性、帮助性和工具调用合理性上的实验结果。" decoding="async" height="474" loading="lazy" src="../agenticrl/images/figure-bb193e83747b.png" width="1080"/></div><figcaption class="publication-caption">Multi-Agent RL 在正确性、帮助性和工具调用合理性上的实验结果。</figcaption></figure>
 
 - \*本实验与第2章中的实验为分别设计的独立实验，主要改动来自于对事实正确性、回复帮助性 LLM Judge 的迭代升级以及蒸馏教师模型采用了更加强大的 glm 4.7 模型；
 - 为了解决此前系统仅关注最终回复效果而导致工具调用能力在优化后下降的缺陷，我们单独将工具调用合理性这一LLM Judge 指标作为测试集指标以监控模型的工具调用能力。
@@ -253,7 +253,7 @@ Rollout阶段：
 
 ### 消融实验
 
-<figure class="publication-figure figure-landscape" id="blog-figure-19"><div class="figure-heading"><span class="figure-label">图 19</span><button aria-label="放大查看：图 19" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Multi-Agent RL 与固定工具调用模型、仅训练回复模型的消融对比。" decoding="async" height="236" loading="lazy" src="../agenticrl/images/figure-087efade9246.png" width="1080"/></div><figcaption class="publication-caption">Multi-Agent RL 与固定工具调用模型、仅训练回复模型的消融对比。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-19" style="--figure-ratio: 4.57627119; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 19</span><button aria-label="放大查看：图 19" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Multi-Agent RL 与固定工具调用模型、仅训练回复模型的消融对比。" decoding="async" height="236" loading="lazy" src="../agenticrl/images/figure-087efade9246.png" width="1080"/></div><figcaption class="publication-caption">Multi-Agent RL 与固定工具调用模型、仅训练回复模型的消融对比。</figcaption></figure>
 
 - 使用固定住工具调用模型，仅对最终回复模型进行 RLVR 的方法作为对照组进行消融实验，以验证提升不仅仅来自于回复模型风格对奖励函数的拟合，同样受益于前置工具调用模型的提升；
 - 在实验中，Multi-Agent RL 方法相较于固定工具调用模型仅 rlvr 训练回复模型的方法在事实正确性上提升5.6pt，在帮助性上提升6.6pt，而工具调用合理性保持了对 sft 模型的优势（+18.2pt）。

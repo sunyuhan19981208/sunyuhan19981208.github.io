@@ -6,7 +6,7 @@ MultiAgent-OPD 分别训练这几类决策：协调者与回答者学习最终�
 
 我们研究的是 Leader–Searcher–Answerer 结构。Leader 拆分问题，把子任务分发给多个 Searcher；Searcher 检索、读材料、整理报告；Leader 可以再开一轮搜索，最后选出报告交给 Answerer 回答。与固定的“搜一次再回答”相比，这个结构能根据已经找到的证据继续分工。
 
-<figure class="publication-figure figure-natural" id="blog-figure-1"><div class="figure-heading"><span class="figure-label">图 1</span><button aria-label="放大查看：图 1" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Leader 多轮分派搜索任务。Searcher 使用教师提供的 OPD 反馈，Leader 和 Answerer 使用结果奖励；三个角色共享一个学生模型。" decoding="async" height="162" loading="lazy" src="../multiagent-opd/images/method_overview.svg" width="533"/></div><figcaption class="publication-caption">Leader 多轮分派搜索任务。Searcher 使用教师提供的 OPD 反馈，Leader 和 Answerer 使用结果奖励；三个角色共享一个学生模型。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-1" style="--figure-ratio: 3.29012346; --figure-native-width: 533px;"><div class="figure-heading"><span class="figure-label">图 1</span><button aria-label="放大查看：图 1" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Leader 多轮分派搜索任务。Searcher 使用教师提供的 OPD 反馈，Leader 和 Answerer 使用结果奖励；三个角色共享一个学生模型。" decoding="async" height="162" loading="lazy" src="../multiagent-opd/images/method_overview.svg" width="533"/></div><figcaption class="publication-caption">Leader 多轮分派搜索任务。Searcher 使用教师提供的 OPD 反馈，Leader 和 Answerer 使用结果奖励；三个角色共享一个学生模型。</figcaption></figure>
 
 分层流程让一份搜索报告经过选择和推理后才影响答案，最终反馈来得更晚。同一轨迹中的 Searcher 可能拿到一样的优势值，难以区分有效证据与重复检索。
 
@@ -30,7 +30,7 @@ MultiAgent-OPD 分别训练这几类决策：协调者与回答者学习最终�
 
 学生从原始指令模型初始化，不继承教师权重。Leader 不断更新任务拆分方式，Searcher 接到的子问题和材料也会变。因此，监督需要覆盖学生当前访问的状态，固定的教师轨迹不足以表达这种变化。
 
-<figure class="publication-figure figure-landscape" id="blog-figure-2"><div class="figure-heading"><span class="figure-label">图 2</span><button aria-label="放大查看：图 2" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="同一问题采样多组团队轨迹。教师在 Searcher 的局部历史上评分学生 token；检索返回和收到的报告不作为接收者生成的动作训练。" decoding="async" height="418" loading="lazy" src="../multiagent-opd/images/credit_assignment.svg" width="1008"/></div><figcaption class="publication-caption">同一问题采样多组团队轨迹。教师在 Searcher 的局部历史上评分学生 token；检索返回和收到的报告不作为接收者生成的动作训练。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-2" style="--figure-ratio: 2.41148325; --figure-native-width: 1008px;"><div class="figure-heading"><span class="figure-label">图 2</span><button aria-label="放大查看：图 2" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="同一问题采样多组团队轨迹。教师在 Searcher 的局部历史上评分学生 token；检索返回和收到的报告不作为接收者生成的动作训练。" decoding="async" height="418" loading="lazy" src="../multiagent-opd/images/credit_assignment.svg" width="1008"/></div><figcaption class="publication-caption">同一问题采样多组团队轨迹。教师在 Searcher 的局部历史上评分学生 token；检索返回和收到的报告不作为接收者生成的动作训练。</figcaption></figure>
 
 学生先生成团队搜索轨迹，教师再读取相同的角色提示、子任务、检索材料和生成前缀，计算学生 token 的概率。教师只评分这些已有输出，不另走自己的路径，也不生成供逐字模仿的标准报告。
 
@@ -96,7 +96,7 @@ MultiAgent-OPD 在七个数据集上的 avg@4 都高于 Prompted Critic，但与
 
 论文还统一骨干与协议比较了五个 RL 搜索系统。最接近的 Tree-GRPO 为 37.37% Macro avg@4，MultiAgent-OPD 高 1.31 个百分点。这些外部系统只有聚合分数，没有与主要比较相同的逐题配对区间，因此应把它们作为该协议下的描述性比较。
 
-<figure class="publication-figure figure-natural" id="blog-figure-3"><div class="figure-heading"><span class="figure-label">图 3</span><button aria-label="放大查看：图 3" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="历史验证曲线。横轴是训练步数，不是计算量；每条曲线也不是多次训练的均值。" decoding="async" height="191" loading="lazy" src="../multiagent-opd/images/training_dynamics.svg" width="241"/></div><figcaption class="publication-caption">历史验证曲线。横轴是训练步数，不是计算量；每条曲线也不是多次训练的均值。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-3" style="--figure-ratio: 1.26178010; --figure-native-width: 241px;"><div class="figure-heading"><span class="figure-label">图 3</span><button aria-label="放大查看：图 3" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="历史验证曲线。横轴是训练步数，不是计算量；每条曲线也不是多次训练的均值。" decoding="async" height="191" loading="lazy" src="../multiagent-opd/images/training_dynamics.svg" width="241"/></div><figcaption class="publication-caption">历史验证曲线。横轴是训练步数，不是计算量；每条曲线也不是多次训练的均值。</figcaption></figure>
 
 四次都答对的比例，MultiAgent-OPD 为 29.27%，C-MAS + RL 为 27.05%，Prompted Critic 为 23.24%。覆盖与一致性都提高了，但这里仍未提供从多次尝试中选出正确答案的方法。
 
@@ -119,7 +119,7 @@ MultiAgent-OPD 在七个数据集上的 avg@4 都高于 Prompted Critic，但与
 
 ## 检索开销 {#更好的答案也用了更多检索}
 
-<figure class="publication-figure figure-natural" id="blog-figure-4"><div class="figure-heading"><span class="figure-label">图 4</span><button aria-label="放大查看：图 4" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="正确率与记录到的推理工作量。Token 统计包含重复历史，不等于延迟、唯一上下文长度或服务账单。" decoding="async" height="184" loading="lazy" src="../multiagent-opd/images/main_accuracy_cost.svg" width="512"/></div><figcaption class="publication-caption">正确率与记录到的推理工作量。Token 统计包含重复历史，不等于延迟、唯一上下文长度或服务账单。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-4" style="--figure-ratio: 2.78260870; --figure-native-width: 512px;"><div class="figure-heading"><span class="figure-label">图 4</span><button aria-label="放大查看：图 4" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="正确率与记录到的推理工作量。Token 统计包含重复历史，不等于延迟、唯一上下文长度或服务账单。" decoding="async" height="184" loading="lazy" src="../multiagent-opd/images/main_accuracy_cost.svg" width="512"/></div><figcaption class="publication-caption">正确率与记录到的推理工作量。Token 统计包含重复历史，不等于延迟、唯一上下文长度或服务账单。</figcaption></figure>
 
 | 系统 | 每 workflow 搜索动作 | 记录的输入 token |
 | --- | ---: | ---: |

@@ -38,9 +38,15 @@ def main():
                 else:width,height=Image.open(path).size
                 soup=BeautifulSoup('<figure class="publication-figure"><div class="figure-heading"><span class="figure-label"></span><button type="button" class="figure-expand"></button></div><div class="figure-media"><img loading="lazy" decoding="async"></div><figcaption class="publication-caption"></figcaption></figure>','html.parser')
                 figure=soup.figure;figure['id']=f'blog-figure-{count}'
-                figure['class'].append('figure-landscape' if width>700 else 'figure-natural')
                 image=figure.img;image['src']=f'../{origin}/{key}';image['width']=str(round(width));image['height']=str(round(height));image['alt']=caption
                 figure.figcaption.string=caption
+            # Pixel count does not describe shape: large square/portrait images
+            # should not inherit the full-width treatment of a wide diagram.
+            image=figure.select_one('.figure-media img')
+            ratio=float(image['width'])/float(image['height'])
+            shape='wide' if ratio>=2.2 else 'landscape' if ratio>1.25 else 'portrait' if ratio<.85 else 'natural'
+            figure['class']=[value for value in figure.get('class',[]) if value not in {'figure-wide','figure-landscape','figure-portrait','figure-natural'}]+[f'figure-{shape}']
+            figure['style']=f'--figure-ratio: {ratio:.8f}; --figure-native-width: {image["width"]}px;'
             number=f'Figure {count}' if english else f'图 {count}'
             figure.select_one('.figure-label').string=number
             button=figure.select_one('.figure-expand');button.string='View figure ↗' if english else '查看大图 ↗';button['aria-label']=f'Enlarge {number}' if english else f'放大查看：{number}'

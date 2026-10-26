@@ -10,7 +10,7 @@
 
 因此，ControlPE 接在提示词选择之后。先确定希望改变的行为，再为它训练一个可缩放的参数增量。它需要访问模型权重、做一轮 LoRA 训练；仅有黑盒生成接口时，不能直接按这套方法使用。这个前提也决定了它更适合需要反复校准某类行为的场景。
 
-<figure class="publication-figure figure-landscape" id="blog-figure-1"><div class="figure-heading"><span class="figure-label">图 1</span><button aria-label="放大查看：图 1" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="原论文中的长度控制示例：从有无简洁提示，转向调节其影响强度。" decoding="async" height="837" loading="lazy" src="../controlpe/images/main-pic.png" width="1273"/></div><figcaption class="publication-caption">原论文中的长度控制示例：从有无简洁提示，转向调节其影响强度。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-1" style="--figure-ratio: 1.52090800; --figure-native-width: 1273px;"><div class="figure-heading"><span class="figure-label">图 1</span><button aria-label="放大查看：图 1" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="原论文中的长度控制示例：从有无简洁提示，转向调节其影响强度。" decoding="async" height="837" loading="lazy" src="../controlpe/images/main-pic.png" width="1273"/></div><figcaption class="publication-caption">原论文中的长度控制示例：从有无简洁提示，转向调节其影响强度。</figcaption></figure>
 
 这里的“连续”指参数权重可连续调整。输出仍是离散 token，不同问题对同一权重的反应也不同，单条回答未必线性变化。后面的曲线统计一批样本的总体趋势。
 
@@ -18,7 +18,7 @@
 
 整个流程不复杂，关键在于生成标签和训练输入之间有一个刻意保留的差别。
 
-<figure class="publication-figure figure-landscape" id="blog-figure-2"><div class="figure-heading"><span class="figure-label">图 2</span><button aria-label="放大查看：图 2" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="先带目标提示生成标签，再去掉目标提示训练 LoRA，最后调节 LoRA 的合并权重。" decoding="async" height="475" loading="lazy" src="../controlpe/images/method.png" width="1346"/></div><figcaption class="publication-caption">先带目标提示生成标签，再去掉目标提示训练 LoRA，最后调节 LoRA 的合并权重。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-2" style="--figure-ratio: 2.83368421; --figure-native-width: 1346px;"><div class="figure-heading"><span class="figure-label">图 2</span><button aria-label="放大查看：图 2" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="先带目标提示生成标签，再去掉目标提示训练 LoRA，最后调节 LoRA 的合并权重。" decoding="async" height="475" loading="lazy" src="../controlpe/images/method.png" width="1346"/></div><figcaption class="publication-caption">先带目标提示生成标签，再去掉目标提示训练 LoRA，最后调节 LoRA 的合并权重。</figcaption></figure>
 
 ### 带提示词生成示范 {#先用带提示词的模型生成示范}
 
@@ -64,7 +64,7 @@ LoRA 用两个低秩矩阵表示权重更新。把它写成基础权重加上增
 
 完整 LoRA 产生了与简洁提示相近的效果。扫描中间权重后，可以得到不同的回复长度，不必为每种强度重新改写指令。
 
-<figure class="publication-figure figure-natural" id="blog-figure-3"><div class="figure-heading"><span class="figure-label">图 3</span><button aria-label="放大查看：图 3" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="只缩放一个 LoRA 矩阵与同时缩放两个矩阵的长度曲线。近似线性是这批测试数据上的观察。" decoding="async" height="480" loading="lazy" src="../controlpe/images/short-prompt-lora.png" width="640"/></div><figcaption class="publication-caption">只缩放一个 LoRA 矩阵与同时缩放两个矩阵的长度曲线。近似线性是这批测试数据上的观察。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-3" style="--figure-ratio: 1.33333333; --figure-native-width: 640px;"><div class="figure-heading"><span class="figure-label">图 3</span><button aria-label="放大查看：图 3" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="只缩放一个 LoRA 矩阵与同时缩放两个矩阵的长度曲线。近似线性是这批测试数据上的观察。" decoding="async" height="480" loading="lazy" src="../controlpe/images/short-prompt-lora.png" width="640"/></div><figcaption class="publication-caption">只缩放一个 LoRA 矩阵与同时缩放两个矩阵的长度曲线。近似线性是这批测试数据上的观察。</figcaption></figure>
 
 在这组样本上，只缩放一个矩阵时，总体长度呈现较接近线性的变化。不过这个实验首先验证的是“能否调出不同强度”，不是“是否在任意长度下都保住质量”。如果用于真实产品，还应同时看关键事实是否保留、必要步骤有没有被删掉，以及长尾回答是否仍然过长。
 
@@ -76,11 +76,11 @@ LoRA 用两个低秩矩阵表示权重更新。把它写成基础权重加上增
 
 实验使用 wikipedia-trivia 的前 10,000 条数据生成拒答提示的蒸馏标签，另取第 10,001 到 10,200 条测试。其中 80% 的测试材料能够支持回答，20% 不能。没有拒答提示时，直接拒答比例为 0%；加入提示后为 27%，蒸馏后完整适配器为 29%。
 
-<figure class="publication-figure figure-natural" id="blog-figure-4"><div class="figure-heading"><span class="figure-label">图 4</span><button aria-label="放大查看：图 4" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="随 LoRA 权重变化的直接拒答比例。曲线统计的是显式拒答，不包含所有间接表达。" decoding="async" height="480" loading="lazy" src="../controlpe/images/refuse-lora.png" width="640"/></div><figcaption class="publication-caption">随 LoRA 权重变化的直接拒答比例。曲线统计的是显式拒答，不包含所有间接表达。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-4" style="--figure-ratio: 1.33333333; --figure-native-width: 640px;"><div class="figure-heading"><span class="figure-label">图 4</span><button aria-label="放大查看：图 4" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="随 LoRA 权重变化的直接拒答比例。曲线统计的是显式拒答，不包含所有间接表达。" decoding="async" height="480" loading="lazy" src="../controlpe/images/refuse-lora.png" width="640"/></div><figcaption class="publication-caption">随 LoRA 权重变化的直接拒答比例。曲线统计的是显式拒答，不包含所有间接表达。</figcaption></figure>
 
 29% 与 27% 的差别需要结合拒答对象看：哪些无依据问题被识别，哪些有依据问题被误拒。论文同时统计了 precision 和 recall，增强拒答影响时，两项指标有所取舍。
 
-<figure class="publication-figure figure-natural" id="blog-figure-5"><div class="figure-heading"><span class="figure-label">图 5</span><button aria-label="放大查看：图 5" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="拒答强度变化时的 precision 与 recall。需要把拒答率和拒答是否正确分开看。" decoding="async" height="480" loading="lazy" src="../controlpe/images/refuse_quality.png" width="640"/></div><figcaption class="publication-caption">拒答强度变化时的 precision 与 recall。需要把拒答率和拒答是否正确分开看。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-5" style="--figure-ratio: 1.33333333; --figure-native-width: 640px;"><div class="figure-heading"><span class="figure-label">图 5</span><button aria-label="放大查看：图 5" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="拒答强度变化时的 precision 与 recall。需要把拒答率和拒答是否正确分开看。" decoding="async" height="480" loading="lazy" src="../controlpe/images/refuse_quality.png" width="640"/></div><figcaption class="publication-caption">拒答强度变化时的 precision 与 recall。需要把拒答率和拒答是否正确分开看。</figcaption></figure>
 
 直接拒答按特定显式表达统计。权重在 0.1–0.5 时，有些回答已更谨慎、编造更少，却没有使用该表达；0.6–1.0 区间的显式拒答变化更明显。仅看拒答率，无法区分模型仍在乱答，还是换了一种表达方式。
 
@@ -96,7 +96,7 @@ LoRA 用两个低秩矩阵表示权重更新。把它写成基础权重加上增
 | 加入逐步推理提示 | 14.6% |
 | 蒸馏后的完整 LoRA | 14.9% |
 
-<figure class="publication-figure figure-natural" id="blog-figure-6"><div class="figure-heading"><span class="figure-label">图 6</span><button aria-label="放大查看：图 6" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="逐步推理适配器的权重扫描：实验中的较好位置出现在约 0.8，而不是完整强度。" decoding="async" height="480" loading="lazy" src="../controlpe/images/cot.png" width="640"/></div><figcaption class="publication-caption">逐步推理适配器的权重扫描：实验中的较好位置出现在约 0.8，而不是完整强度。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-6" style="--figure-ratio: 1.33333333; --figure-native-width: 640px;"><div class="figure-heading"><span class="figure-label">图 6</span><button aria-label="放大查看：图 6" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="逐步推理适配器的权重扫描：实验中的较好位置出现在约 0.8，而不是完整强度。" decoding="async" height="480" loading="lazy" src="../controlpe/images/cot.png" width="640"/></div><figcaption class="publication-caption">逐步推理适配器的权重扫描：实验中的较好位置出现在约 0.8，而不是完整强度。</figcaption></figure>
 
 权重约 0.8 时的结果好于完整应用 LoRA。逐步推理提示总体有帮助，但它的影响增强后，准确率并非一直上升，回答方式与最终正确性需要分开观察。
 
@@ -110,9 +110,9 @@ LoRA 用两个低秩矩阵表示权重更新。把它写成基础权重加上增
 
 上式是把两份增量相加的示意写法。两个系数分别控制简洁增量和拒答增量，但这不代表它们在行为上互不干扰：回答长度可能受到拒答方式影响，压缩回答也可能改变拒答措辞。
 
-<figure class="publication-figure figure-landscape" id="blog-figure-7"><div class="figure-heading"><span class="figure-label">图 7</span><button aria-label="放大查看：图 7" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="两个适配器共同作用下的回答长度。横纵两个权重形成一个需要联合校准的平面。" decoding="async" height="800" loading="lazy" src="../controlpe/images/length_heatmap.png" width="1200"/></div><figcaption class="publication-caption">两个适配器共同作用下的回答长度。横纵两个权重形成一个需要联合校准的平面。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-7" style="--figure-ratio: 1.50000000; --figure-native-width: 1200px;"><div class="figure-heading"><span class="figure-label">图 7</span><button aria-label="放大查看：图 7" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="两个适配器共同作用下的回答长度。横纵两个权重形成一个需要联合校准的平面。" decoding="async" height="800" loading="lazy" src="../controlpe/images/length_heatmap.png" width="1200"/></div><figcaption class="publication-caption">两个适配器共同作用下的回答长度。横纵两个权重形成一个需要联合校准的平面。</figcaption></figure>
 
-<figure class="publication-figure figure-landscape" id="blog-figure-8"><div class="figure-heading"><span class="figure-label">图 8</span><button aria-label="放大查看：图 8" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="同一组合中的拒答数量：能分别调节两个增量，但不能假设两种行为完全独立。" decoding="async" height="800" loading="lazy" src="../controlpe/images/refuse_heatmap.png" width="1200"/></div><figcaption class="publication-caption">同一组合中的拒答数量：能分别调节两个增量，但不能假设两种行为完全独立。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-8" style="--figure-ratio: 1.50000000; --figure-native-width: 1200px;"><div class="figure-heading"><span class="figure-label">图 8</span><button aria-label="放大查看：图 8" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="同一组合中的拒答数量：能分别调节两个增量，但不能假设两种行为完全独立。" decoding="async" height="800" loading="lazy" src="../controlpe/images/refuse_heatmap.png" width="1200"/></div><figcaption class="publication-caption">同一组合中的拒答数量：能分别调节两个增量，但不能假设两种行为完全独立。</figcaption></figure>
 
 组合实验仍用前面的 200 条 DocQA 数据。简洁 LoRA 未在 wikipedia-trivia 上训练，组合后仍能调节长度；拒答也保留了可调趋势。这支持复用这两份增量，但尚不足以说明任意跨任务组合都能稳定泛化。
 

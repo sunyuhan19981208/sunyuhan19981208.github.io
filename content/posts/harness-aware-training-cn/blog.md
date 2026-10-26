@@ -20,7 +20,7 @@
 
 ## 业务背景介绍：淘宝直播数字人
 
-<figure class="publication-figure figure-landscape" id="blog-figure-1"><div class="figure-heading"><span class="figure-label">图 1</span><button aria-label="放大查看：图 1" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="直播数字人系统中，互动 Agent 连接弹幕输入与口播输出。" decoding="async" height="343" loading="lazy" src="../harness-aware-training-cn/images/figure-131cab4defa7.png" width="1080"/></div><figcaption class="publication-caption">直播数字人系统中，互动 Agent 连接弹幕输入与口播输出。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-1" style="--figure-ratio: 3.14868805; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 1</span><button aria-label="放大查看：图 1" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="直播数字人系统中，互动 Agent 连接弹幕输入与口播输出。" decoding="async" height="343" loading="lazy" src="../harness-aware-training-cn/images/figure-131cab4defa7.png" width="1080"/></div><figcaption class="publication-caption">直播数字人系统中，互动 Agent 连接弹幕输入与口播输出。</figcaption></figure>
 
 在直播电商场景中，数字人主播需要：
 
@@ -38,13 +38,13 @@
 
 ### 3.1 淘宝直播数字人Harness Agent设计
 
-<figure class="publication-figure figure-landscape" id="blog-figure-2"><div class="figure-heading"><span class="figure-label">图 2</span><button aria-label="放大查看：图 2" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="可独立更新的 Harness 模块与 Agent 执行循环。" decoding="async" height="463" loading="lazy" src="../harness-aware-training-cn/images/figure-5e18cb6523c1.png" width="1080"/></div><figcaption class="publication-caption">可独立更新的 Harness 模块与 Agent 执行循环。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-2" style="--figure-ratio: 2.33261339; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 2</span><button aria-label="放大查看：图 2" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="可独立更新的 Harness 模块与 Agent 执行循环。" decoding="async" height="463" loading="lazy" src="../harness-aware-training-cn/images/figure-5e18cb6523c1.png" width="1080"/></div><figcaption class="publication-caption">可独立更新的 Harness 模块与 Agent 执行循环。</figcaption></figure>
 
 我们将Agent的执行环境定义为一个Harness状态，它由四个独立可更新的模块组成：
 
 每个模块的职责如下：
 
-<figure class="publication-figure figure-landscape" id="blog-figure-3"><div class="figure-heading"><span class="figure-label">图 3</span><button aria-label="放大查看：图 3" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Skills、Tools、Prompt Pipeline 与 Hooks 的职责。" decoding="async" height="633" loading="lazy" src="../harness-aware-training-cn/images/figure-8d63760cf7b9.png" width="1080"/></div><figcaption class="publication-caption">Skills、Tools、Prompt Pipeline 与 Hooks 的职责。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-3" style="--figure-ratio: 1.70616114; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 3</span><button aria-label="放大查看：图 3" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Skills、Tools、Prompt Pipeline 与 Hooks 的职责。" decoding="async" height="633" loading="lazy" src="../harness-aware-training-cn/images/figure-8d63760cf7b9.png" width="1080"/></div><figcaption class="publication-caption">Skills、Tools、Prompt Pipeline 与 Hooks 的职责。</figcaption></figure>
 
 这四个模块独立于模型权重版本化管理。 修改一个Skill或新增一个Hook，不需要重新训练模型即可完成系统的迭代。每个 Skill 是一个带有Skill描述和渐进式披露完整内容的Markdown 模块。运行时规定：在产生最终回复前必须加载至少一个 Reply Skill；Strategy Skill是可选的，用于组合专门的工具调用链。Harness工作架构如图2所示。
 
@@ -89,7 +89,7 @@ Diagnose → Confirm → Edit Harness → Evaluate → Regression Check
 
 ### 3.5 Harness自进化迭代详细过程
 
-<figure class="publication-figure figure-landscape" id="blog-figure-4"><div class="figure-heading"><span class="figure-label">图 4</span><button aria-label="放大查看：图 4" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="固定模型权重下的 Harness 迭代；后续长尾修复可能带来回归。" decoding="async" height="588" loading="lazy" src="../harness-aware-training-cn/images/figure-b762faa31e57.png" width="1070"/></div><figcaption class="publication-caption">固定模型权重下的 Harness 迭代；后续长尾修复可能带来回归。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-4" style="--figure-ratio: 1.81972789; --figure-native-width: 1070px;"><div class="figure-heading"><span class="figure-label">图 4</span><button aria-label="放大查看：图 4" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="固定模型权重下的 Harness 迭代；后续长尾修复可能带来回归。" decoding="async" height="588" loading="lazy" src="../harness-aware-training-cn/images/figure-b762faa31e57.png" width="1070"/></div><figcaption class="publication-caption">固定模型权重下的 Harness 迭代；后续长尾修复可能带来回归。</figcaption></figure>
 
 从Baseline的82.40%准确性/87.16有效性到Evolution 2的92.55准确性/92.75有效性，Harness Evolution带来了+12.15/+5.59分的限制提升——全程固定模型权重，仅对Harness组件进行非训练优化。
 
@@ -106,7 +106,7 @@ Diagnose → Confirm → Edit Harness → Evaluate → Regression Check
 
 ### 4.1 问题定义：固定单一Harness训练导致过拟合退化
 
-<figure class="publication-figure figure-landscape" id="blog-figure-5"><div class="figure-heading"><span class="figure-label">图 5</span><button aria-label="放大查看：图 5" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Kimi-K3 技术报告中讨论的 Harness 过拟合问题。" decoding="async" height="163" loading="lazy" src="../harness-aware-training-cn/images/figure-df5de70e79b9.png" width="1080"/></div><figcaption class="publication-caption">Kimi-K3 技术报告中讨论的 Harness 过拟合问题。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-5" style="--figure-ratio: 6.62576687; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 5</span><button aria-label="放大查看：图 5" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Kimi-K3 技术报告中讨论的 Harness 过拟合问题。" decoding="async" height="163" loading="lazy" src="../harness-aware-training-cn/images/figure-df5de70e79b9.png" width="1080"/></div><figcaption class="publication-caption">Kimi-K3 技术报告中讨论的 Harness 过拟合问题。</figcaption></figure>
 
 Harness Evolution解决了"不重训模型就能改善 Agent"的问题，但它也创造了一个新问题：模型的执行环境变成了移动靶。每次 Evolution 成功推进，模型面对的 Harness 就会不同于它训练时看到的那个版本。图5中所示的Kimi K3原文也讨论了类似的问题。如果模型是通过 Fixed-Harness SFT 训练的——即只在训练时的单一 Harness 配置上做监督微调——它就会产生表层过拟合，这与上图中Kimi-K3在后训练中所定义到的问题相同：
 
@@ -116,7 +116,7 @@ Harness Evolution解决了"不重训模型就能改善 Agent"的问题，但它�
 
 我们的预实验结果清楚地展示了这一问题：
 
-<figure class="publication-figure figure-landscape" id="blog-figure-6"><div class="figure-heading"><span class="figure-label">图 6</span><button aria-label="放大查看：图 6" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="固定 Harness 微调后的任务收益与泛化退化。" decoding="async" height="284" loading="lazy" src="../harness-aware-training-cn/images/figure-6256ef1cf6ff.png" width="1080"/></div><figcaption class="publication-caption">固定 Harness 微调后的任务收益与泛化退化。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-6" style="--figure-ratio: 3.80281690; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 6</span><button aria-label="放大查看：图 6" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="固定 Harness 微调后的任务收益与泛化退化。" decoding="async" height="284" loading="lazy" src="../harness-aware-training-cn/images/figure-6256ef1cf6ff.png" width="1080"/></div><figcaption class="publication-caption">固定 Harness 微调后的任务收益与泛化退化。</figcaption></figure>
 
 Fixed-Harness SFT提高了业务指标，但同时显著损害了通用指令遵循能力和 Prompt 鲁棒性——而这恰恰是模型适应新 Harness 所需要的能力。
 
@@ -124,13 +124,13 @@ Fixed-Harness SFT提高了业务指标，但同时显著损害了通用指令遵
 
 ### 4.2 Harness状态增强
 
-<figure class="publication-figure figure-landscape" id="blog-figure-7"><div class="figure-heading"><span class="figure-label">图 7</span><button aria-label="放大查看：图 7" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Harness 状态增强及训练过程。" decoding="async" height="425" loading="lazy" src="../harness-aware-training-cn/images/figure-c70902541e19.png" width="1080"/></div><figcaption class="publication-caption">Harness 状态增强及训练过程。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-7" style="--figure-ratio: 2.54117647; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 7</span><button aria-label="放大查看：图 7" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Harness 状态增强及训练过程。" decoding="async" height="425" loading="lazy" src="../harness-aware-training-cn/images/figure-c70902541e19.png" width="1080"/></div><figcaption class="publication-caption">Harness 状态增强及训练过程。</figcaption></figure>
 
 左侧为Harness State Augmentation示例；右侧为RL/RFT示意图
 
 Harness-State Augmentation（HSA） 是我们的核心方法。它的核心假设是：当训练数据只包含一个固定 Harness 时，模型会过拟合到某个捷径上——通过字符串匹配而非语义理解来做决策。而我们的目标是让模型没法直接通过背pattern的方式来走捷径，因此HSA沿五个维度对Harness进行扰动，每个维度针对性解决一种特定的表层依赖。
 
-<figure class="publication-figure figure-landscape" id="blog-figure-8"><div class="figure-heading"><span class="figure-label">图 8</span><button aria-label="放大查看：图 8" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="HSA 覆盖的五类运行环境扰动。" decoding="async" height="929" loading="lazy" src="../harness-aware-training-cn/images/figure-761d4a0a132c.png" width="1080"/></div><figcaption class="publication-caption">HSA 覆盖的五类运行环境扰动。</figcaption></figure>
+<figure class="publication-figure figure-natural" id="blog-figure-8" style="--figure-ratio: 1.16254037; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 8</span><button aria-label="放大查看：图 8" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="HSA 覆盖的五类运行环境扰动。" decoding="async" height="929" loading="lazy" src="../harness-aware-training-cn/images/figure-761d4a0a132c.png" width="1080"/></div><figcaption class="publication-caption">HSA 覆盖的五类运行环境扰动。</figcaption></figure>
 
 ### 4.3 HAT训练Pipeline
 
@@ -166,7 +166,7 @@ Domain-specific SFT（即便是 HSA-SFT）仍可能侵蚀通用能力。为了�
 
 #### Stage 3: HSA-RL（仿真环境强化学习）
 
-<figure class="publication-figure figure-landscape" id="blog-figure-9"><div class="figure-heading"><span class="figure-label">图 9</span><button aria-label="放大查看：图 9" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="HSA-RL 在工具调用段与回复段分别分配奖励。" decoding="async" height="732" loading="lazy" src="../harness-aware-training-cn/images/figure-0dc59e2b40bc.png" width="1080"/></div><figcaption class="publication-caption">HSA-RL 在工具调用段与回复段分别分配奖励。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-9" style="--figure-ratio: 1.47540984; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 9</span><button aria-label="放大查看：图 9" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="HSA-RL 在工具调用段与回复段分别分配奖励。" decoding="async" height="732" loading="lazy" src="../harness-aware-training-cn/images/figure-0dc59e2b40bc.png" width="1080"/></div><figcaption class="publication-caption">HSA-RL 在工具调用段与回复段分别分配奖励。</figcaption></figure>
 
 以HSA-SFT + General OPD训练的模型作为base model，在仿真环境中继续优化策略。HSA-SFT 解决了环境覆盖问题，但它是离线的——模型只从教师的最优轨迹中学习。在真实部署中，Agent 需要处理教师轨迹中从未出现的情况：工具调用返回异常、Hook 拦截触发重试、选错 Skill 需要中途恢复。只有让模型在训练中亲身经历这些情况并从后果中学习，才能获得真正的鲁棒性。
 
@@ -201,7 +201,7 @@ RL 训练设计：
 
 我们构建了四个互补的离线评测集，总计数千条：
 
-<figure class="publication-figure figure-landscape" id="blog-figure-10"><div class="figure-heading"><span class="figure-label">图 10</span><button aria-label="放大查看：图 10" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="四个互补的离线评测集。" decoding="async" height="567" loading="lazy" src="../harness-aware-training-cn/images/figure-e408bd74ca9a.png" width="1080"/></div><figcaption class="publication-caption">四个互补的离线评测集。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-10" style="--figure-ratio: 1.90476190; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 10</span><button aria-label="放大查看：图 10" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="四个互补的离线评测集。" decoding="async" height="567" loading="lazy" src="../harness-aware-training-cn/images/figure-e408bd74ca9a.png" width="1080"/></div><figcaption class="publication-caption">四个互补的离线评测集。</figcaption></figure>
 
 此外还有：
 
@@ -215,7 +215,7 @@ RL 训练设计：
 
 ### 5.2 Agent-as-a-Judge 与人工标注的校准
 
-<figure class="publication-figure figure-landscape" id="blog-figure-11"><div class="figure-heading"><span class="figure-label">图 11</span><button aria-label="放大查看：图 11" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Judge 与人工标注的一致率随校准迭代提高。" decoding="async" height="496" loading="lazy" src="../harness-aware-training-cn/images/figure-55b4328e73ac.png" width="1036"/></div><figcaption class="publication-caption">Judge 与人工标注的一致率随校准迭代提高。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-11" style="--figure-ratio: 2.08870968; --figure-native-width: 1036px;"><div class="figure-heading"><span class="figure-label">图 11</span><button aria-label="放大查看：图 11" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Judge 与人工标注的一致率随校准迭代提高。" decoding="async" height="496" loading="lazy" src="../harness-aware-training-cn/images/figure-55b4328e73ac.png" width="1036"/></div><figcaption class="publication-caption">Judge 与人工标注的一致率随校准迭代提高。</figcaption></figure>
 
 我们的评测Judge 不是一个简单的 LLM 打分器，而是一个完整的 Harness Agent——它有自己的 Skills（评分规则）、Tools（商品信息验证工具）和 Hooks。评测 Judge 通过与人工标注的分歧分析进行迭代校准。并由3个模型共同投票打分。经过 6 轮迭代，Judge 与人工标注的 Accuracy 一致率从 81.54% 提升到 90.46%，Effectiveness 从 63.70% 提升到 82.2%。
 
@@ -235,7 +235,7 @@ RL 训练设计：
 
 ### 6.1 主实验结果对比
 
-<figure class="publication-figure figure-landscape" id="blog-figure-12"><div class="figure-heading"><span class="figure-label">图 12</span><button aria-label="放大查看：图 12" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="任务质量、Harness 变化与通用指令遵循的主实验。" decoding="async" height="877" loading="lazy" src="../harness-aware-training-cn/images/figure-b533878691cf.png" width="1080"/></div><figcaption class="publication-caption">任务质量、Harness 变化与通用指令遵循的主实验。</figcaption></figure>
+<figure class="publication-figure figure-natural" id="blog-figure-12" style="--figure-ratio: 1.23147092; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 12</span><button aria-label="放大查看：图 12" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="任务质量、Harness 变化与通用指令遵循的主实验。" decoding="async" height="877" loading="lazy" src="../harness-aware-training-cn/images/figure-b533878691cf.png" width="1080"/></div><figcaption class="publication-caption">任务质量、Harness 变化与通用指令遵循的主实验。</figcaption></figure>
 
 关键结论：
 
@@ -243,13 +243,13 @@ RL 训练设计：
 - HAT在T2上达到 94.6，与T1几乎持平（仅差 0.2），说明对Harness变化高度鲁棒；
 - Fixed-Harness SFT 的 IFEval 下降 7.7 分，HAT 反而上升了 2.0 分
 
-<figure class="publication-figure figure-landscape" id="blog-figure-13"><div class="figure-heading"><span class="figure-label">图 13</span><button aria-label="放大查看：图 13" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="合成场景中的工具和提示词鲁棒性。" decoding="async" height="532" loading="lazy" src="../harness-aware-training-cn/images/figure-1cf4ed652a6f.png" width="904"/></div><figcaption class="publication-caption">合成场景中的工具和提示词鲁棒性。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-13" style="--figure-ratio: 1.69924812; --figure-native-width: 904px;"><div class="figure-heading"><span class="figure-label">图 13</span><button aria-label="放大查看：图 13" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="合成场景中的工具和提示词鲁棒性。" decoding="async" height="532" loading="lazy" src="../harness-aware-training-cn/images/figure-1cf4ed652a6f.png" width="904"/></div><figcaption class="publication-caption">合成场景中的工具和提示词鲁棒性。</figcaption></figure>
 
 T3测评集是AI生成的多样化场景。Fixed-Harness SFT 导致模型在Prompt Robustness（指令鲁棒性测评）这一测评集子集下下降了4.6分——进一步验证了表层过拟合的假设。
 
 ### 6.2 消融实验
 
-<figure class="publication-figure figure-landscape" id="blog-figure-14"><div class="figure-heading"><span class="figure-label">图 14</span><button aria-label="放大查看：图 14" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="HSA、General OPD 与 RL 的阶段消融。" decoding="async" height="779" loading="lazy" src="../harness-aware-training-cn/images/figure-ddf46a65f883.png" width="1080"/></div><figcaption class="publication-caption">HSA、General OPD 与 RL 的阶段消融。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-14" style="--figure-ratio: 1.38639281; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 14</span><button aria-label="放大查看：图 14" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="HSA、General OPD 与 RL 的阶段消融。" decoding="async" height="779" loading="lazy" src="../harness-aware-training-cn/images/figure-ddf46a65f883.png" width="1080"/></div><figcaption class="publication-caption">HSA、General OPD 与 RL 的阶段消融。</figcaption></figure>
 
 🔑 TAKEAWAY
 
@@ -259,11 +259,11 @@ T3测评集是AI生成的多样化场景。Fixed-Harness SFT 导致模型在Prom
 
 ### 6.3 Harness进化适应性实验
 
-<figure class="publication-figure figure-landscape" id="blog-figure-15"><div class="figure-heading"><span class="figure-label">图 15</span><button aria-label="放大查看：图 15" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Harness 更新后，两类模型对新规则的遵循差异。" decoding="async" height="551" loading="lazy" src="../harness-aware-training-cn/images/figure-e88ed0f7d182.png" width="1080"/></div><figcaption class="publication-caption">Harness 更新后，两类模型对新规则的遵循差异。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-15" style="--figure-ratio: 1.96007260; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 15</span><button aria-label="放大查看：图 15" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="Harness 更新后，两类模型对新规则的遵循差异。" decoding="async" height="551" loading="lazy" src="../harness-aware-training-cn/images/figure-e88ed0f7d182.png" width="1080"/></div><figcaption class="publication-caption">Harness 更新后，两类模型对新规则的遵循差异。</figcaption></figure>
 
 为了验证HAT训练后的模型在真实Harness进化过程中是否能能够真实适应Evolve后的Haress。我们从线上真实流量中抽取 1,500 条数据（500 开发 + 1,000 测试），在开发集上采用此前相同的Harness进化策略对Harness进行进化，然后将使用进化后的Harness接入两个模型进行测试：
 
-<figure class="publication-figure figure-natural" id="blog-figure-16"><div class="figure-heading"><span class="figure-label">图 16</span><button aria-label="放大查看：图 16" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="独立留出流量上的 Harness 编辑效果。" decoding="async" height="307" loading="lazy" src="../harness-aware-training-cn/images/figure-3e236796f3f6.png" width="510"/></div><figcaption class="publication-caption">独立留出流量上的 Harness 编辑效果。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-16" style="--figure-ratio: 1.66123779; --figure-native-width: 510px;"><div class="figure-heading"><span class="figure-label">图 16</span><button aria-label="放大查看：图 16" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="独立留出流量上的 Harness 编辑效果。" decoding="async" height="307" loading="lazy" src="../harness-aware-training-cn/images/figure-3e236796f3f6.png" width="510"/></div><figcaption class="publication-caption">独立留出流量上的 Harness 编辑效果。</figcaption></figure>
 
 HAT 模型的错误减少率是 Fixed-Harness SFT 的近 3 倍。这意味着：当我们通过 Harness Evolution 修复线上问题时，HAT 模型能更好地理解了新的Harness并随着Harness一同完成进化。
 
@@ -273,13 +273,13 @@ HAT 模型的错误减少率是 Fixed-Harness SFT 的近 3 倍。这意味着：
 
 MTP训练：
 
-<figure class="publication-figure figure-landscape" id="blog-figure-17"><div class="figure-heading"><span class="figure-label">图 17</span><button aria-label="放大查看：图 17" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="领域适配过程中的 MTP 训练损失。" decoding="async" height="418" loading="lazy" src="../harness-aware-training-cn/images/figure-10d584cdba00.png" width="1080"/></div><figcaption class="publication-caption">领域适配过程中的 MTP 训练损失。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-17" style="--figure-ratio: 2.58373206; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 17</span><button aria-label="放大查看：图 17" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="领域适配过程中的 MTP 训练损失。" decoding="async" height="418" loading="lazy" src="../harness-aware-training-cn/images/figure-10d584cdba00.png" width="1080"/></div><figcaption class="publication-caption">领域适配过程中的 MTP 训练损失。</figcaption></figure>
 
 我们在RL阶段采用stage1与stage2训练后的checkpoint，从Qwen3.6-35B-A3B的MTP直接初始化MTP进行训练，采用standalone模式进行训练。蓝色实线会嫁接模式训练的MTP loss曲线，绿色虚线为原生Qwen3.6-35B-A3B模型在相同RL训练配置进行MTP训练的loss曲线。随着RL训练的进行，MTP与主模型的输出分布逐渐拟合。
 
 加速效果（Concurrency=1，单 H20）：
 
-<figure class="publication-figure figure-landscape" id="blog-figure-18"><div class="figure-heading"><span class="figure-label">图 18</span><button aria-label="放大查看：图 18" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="单 H20 低并发条件下的 MTP 推理加速。" decoding="async" height="518" loading="lazy" src="../harness-aware-training-cn/images/figure-42ed1e2de607.png" width="842"/></div><figcaption class="publication-caption">单 H20 低并发条件下的 MTP 推理加速。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-18" style="--figure-ratio: 1.62548263; --figure-native-width: 842px;"><div class="figure-heading"><span class="figure-label">图 18</span><button aria-label="放大查看：图 18" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="单 H20 低并发条件下的 MTP 推理加速。" decoding="async" height="518" loading="lazy" src="../harness-aware-training-cn/images/figure-42ed1e2de607.png" width="842"/></div><figcaption class="publication-caption">单 H20 低并发条件下的 MTP 推理加速。</figcaption></figure>
 
 关键工程细节：
 
@@ -296,7 +296,7 @@ MTP训练：
 
 推理路径压缩：
 
-<figure class="publication-figure figure-landscape" id="blog-figure-19"><div class="figure-heading"><span class="figure-label">图 19</span><button aria-label="放大查看：图 19" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="分别压缩工具调用与最终回复的推理长度。" decoding="async" height="680" loading="lazy" src="../harness-aware-training-cn/images/figure-0b71fe855fd5.png" width="976"/></div><figcaption class="publication-caption">分别压缩工具调用与最终回复的推理长度。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-19" style="--figure-ratio: 1.43529412; --figure-native-width: 976px;"><div class="figure-heading"><span class="figure-label">图 19</span><button aria-label="放大查看：图 19" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="分别压缩工具调用与最终回复的推理长度。" decoding="async" height="680" loading="lazy" src="../harness-aware-training-cn/images/figure-0b71fe855fd5.png" width="976"/></div><figcaption class="publication-caption">分别压缩工具调用与最终回复的推理长度。</figcaption></figure>
 
 在RL过程中，我们对工具调用和回复的CoT长度分别进行抑制，避免模型由于输出过长的CoT而导致的回复延迟过长，随着RL训练的进行，工具调用CoT从290.6token压缩到171.2token，回复CoT从93.6压缩到37.0。这直接减少了推理时的生成量，降低了线上延迟。
 
@@ -304,7 +304,7 @@ MTP训练：
 
 完整的部署延迟对比：
 
-<figure class="publication-figure figure-landscape" id="blog-figure-20"><div class="figure-heading"><span class="figure-label">图 20</span><button aria-label="放大查看：图 20" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="完整 Agent 链路的部署延迟对比。" decoding="async" height="345" loading="lazy" src="../harness-aware-training-cn/images/figure-50fa756e2cd5.png" width="1080"/></div><figcaption class="publication-caption">完整 Agent 链路的部署延迟对比。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-20" style="--figure-ratio: 3.13043478; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 20</span><button aria-label="放大查看：图 20" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="完整 Agent 链路的部署延迟对比。" decoding="async" height="345" loading="lazy" src="../harness-aware-training-cn/images/figure-50fa756e2cd5.png" width="1080"/></div><figcaption class="publication-caption">完整 Agent 链路的部署延迟对比。</figcaption></figure>
 
 HAT模型在单张H20上实现了3.4秒的中位数端到端Agent延迟，且P95长尾延迟仅8.1秒——而百炼API提供的DeepSeek-V4系列有 29%-39% 的请求超过15 秒。得益于在domain内对MTP的训练，实际部署模型的MTP草稿接受率为78%，而原生模型的MTP草稿接受率为73.5%，因此有着相比于base model更快的解码速度（271 tokens/s vs 216 tokens/s）。
 

@@ -89,7 +89,7 @@ DP-DPO模型上线后，我们使用线上数据上对各模型进行测试，�
 - 在本实验中，我们希望通过对蒸馏模型和DeepSeek-R1的拒答一致性的探究来研究在直播互动域下模型规模和蒸馏效果的关系（拒答一致性不能完全代表模型性能，但是可以看出来大致的关系）。
 - 验证三种方案（A、B、C）的三种尺寸模型（1.5B、7B、14B）与DeepSeek-R1的拒答一致率。
 
-<figure class="publication-figure figure-landscape" id="blog-figure-1"><div class="figure-heading"><span class="figure-label">图 1</span><button aria-label="放大查看：图 1" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="不同模型规模与蒸馏方式下的拒答一致率。" decoding="async" height="648" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-1fd175734b7c.jpeg" width="1080"/></div><figcaption class="publication-caption">不同模型规模与蒸馏方式下的拒答一致率。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-1" style="--figure-ratio: 1.66666667; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 1</span><button aria-label="放大查看：图 1" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="不同模型规模与蒸馏方式下的拒答一致率。" decoding="async" height="648" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-1fd175734b7c.jpeg" width="1080"/></div><figcaption class="publication-caption">不同模型规模与蒸馏方式下的拒答一致率。</figcaption></figure>
 
 不同蒸馏方法在各尺寸模型上与DeepSeek-R1的拒答一致率折线图
 
@@ -135,7 +135,7 @@ C）在kimi long2short DPO基础上进行改良并提出了长度-质量双偏�
 
 ### 4.3 剔除长样本蒸馏
 
-<figure class="publication-figure figure-landscape" id="blog-figure-2"><div class="figure-heading"><span class="figure-label">图 2</span><button aria-label="放大查看：图 2" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="教师模型输出长度分布。" decoding="async" height="514" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-16d3885abf91.png" width="1026"/></div><figcaption class="publication-caption">教师模型输出长度分布。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-2" style="--figure-ratio: 1.99610895; --figure-native-width: 1026px;"><div class="figure-heading"><span class="figure-label">图 2</span><button aria-label="放大查看：图 2" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="教师模型输出长度分布。" decoding="async" height="514" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-16d3885abf91.png" width="1026"/></div><figcaption class="publication-caption">教师模型输出长度分布。</figcaption></figure>
 
 DeepSeek-R1生成样本输出长度分布图
 
@@ -145,7 +145,7 @@ DeepSeek-R1生成样本输出长度分布图
 
 ### 4.4 kimi1.5long2shortRejectionSamplingDPO复现
 
-<figure class="publication-figure figure-landscape" id="blog-figure-3"><div class="figure-heading"><span class="figure-label">图 3</span><button aria-label="放大查看：图 3" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="kimi1.5long2shortRejectionSamplingDPO部分原文截图" decoding="async" height="246" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-9d7848f726f7.png" width="1022"/></div><figcaption class="publication-caption">kimi1.5long2shortRejectionSamplingDPO部分原文截图</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-3" style="--figure-ratio: 4.15447154; --figure-native-width: 1022px;"><div class="figure-heading"><span class="figure-label">图 3</span><button aria-label="放大查看：图 3" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="kimi1.5long2shortRejectionSamplingDPO部分原文截图" decoding="async" height="246" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-9d7848f726f7.png" width="1022"/></div><figcaption class="publication-caption">kimi1.5long2shortRejectionSamplingDPO部分原文截图</figcaption></figure>
 
 - follow  kimi  long2short的DPO方案，对方案A中被舍弃的样本（红色部分）使用DeepSeek-R1采样多次，如果采样到长度符合要求的结果（输出长度小于400token），则使用最短采样结果作为chosen，最长采样结果作为reject进行dpo；
 
@@ -166,7 +166,7 @@ kimi的long2shortDPO中仅选择最短的样本和最长的样本作为正负例
 
 基于上述分析，我们对kimi1.5  long2short中的DPO方案进行了改进，提出了新的long2short  DPO优化方法。我们希望在样本对构建时就选择那些短样本质量高于长样本的的样本对，以抵消短CoT带来的劣势，在这里，我们将DPO构造任务任务变成了多目标优化问题，一方面以回复长度短为目标进行优化，另外一方面以回复质量高作为目标进行优化，两个目标的权重则需要通过实际实验来进行trade-off。
 
-<figure class="publication-figure figure-landscape" id="blog-figure-4"><div class="figure-heading"><span class="figure-label">图 4</span><button aria-label="放大查看：图 4" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="先做领域蒸馏,再通过质量与长度双偏好进行 DPO。" decoding="async" height="872" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-bb4538013d59.png" width="1030"/></div><figcaption class="publication-caption">先做领域蒸馏,再通过质量与长度双偏好进行 DPO。</figcaption></figure>
+<figure class="publication-figure figure-natural" id="blog-figure-4" style="--figure-ratio: 1.18119266; --figure-native-width: 1030px;"><div class="figure-heading"><span class="figure-label">图 4</span><button aria-label="放大查看：图 4" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="先做领域蒸馏,再通过质量与长度双偏好进行 DPO。" decoding="async" height="872" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-bb4538013d59.png" width="1030"/></div><figcaption class="publication-caption">先做领域蒸馏,再通过质量与长度双偏好进行 DPO。</figcaption></figure>
 
 DP-DPO两阶段偏好对齐算法流程图
 
@@ -185,7 +185,7 @@ DP-DPO两阶段偏好对齐算法流程图
 
 对于每个有效样本<img alt="原文图 24" class="inline-equation" decoding="async" height="29" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-5cc443a86778.jpeg" width="75"/>（其中<img alt="原文图 32" class="inline-equation" decoding="async" height="25" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-a5d4d3e88922.jpeg" width="26"/>表示有效样本集合， <img alt="原文图 33" class="inline-equation" decoding="async" height="29" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-c6f25e8e2cd7.jpeg" width="26"/>代表样本<img alt="原文图 34" class="inline-equation" decoding="async" height="24" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-e1b430953f1c.jpeg" width="20"/>的质量分数），其加权分数<img alt="原文图 35" class="inline-equation" decoding="async" height="29" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-b1af5e323023.jpeg" width="31"/>定义为：
 
-<figure class="publication-figure figure-landscape" id="blog-figure-5"><div class="figure-heading"><span class="figure-label">图 5</span><button aria-label="放大查看：图 5" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="归一化后组合长度偏好与质量偏好。" decoding="async" height="217" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-bdaec00ef893.jpeg" width="1080"/></div><figcaption class="publication-caption">归一化后组合长度偏好与质量偏好。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-5" style="--figure-ratio: 4.97695853; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 5</span><button aria-label="放大查看：图 5" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="归一化后组合长度偏好与质量偏好。" decoding="async" height="217" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-bdaec00ef893.jpeg" width="1080"/></div><figcaption class="publication-caption">归一化后组合长度偏好与质量偏好。</figcaption></figure>
 
 其中：
 
@@ -198,7 +198,7 @@ DP-DPO两阶段偏好对齐算法流程图
 
 选择加权分数最高的样本作为 chosen，分数最低的作为 reject：
 
-<figure class="publication-figure figure-landscape" id="blog-figure-6"><div class="figure-heading"><span class="figure-label">图 6</span><button aria-label="放大查看：图 6" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="按加权分数选取 chosen 与 reject 样本。" decoding="async" height="108" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-87bfb3ef07cf.jpeg" width="1080"/></div><figcaption class="publication-caption">按加权分数选取 chosen 与 reject 样本。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-6" style="--figure-ratio: 10.00000000; --figure-native-width: 1080px;"><div class="figure-heading"><span class="figure-label">图 6</span><button aria-label="放大查看：图 6" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="按加权分数选取 chosen 与 reject 样本。" decoding="async" height="108" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-87bfb3ef07cf.jpeg" width="1080"/></div><figcaption class="publication-caption">按加权分数选取 chosen 与 reject 样本。</figcaption></figure>
 
 最终的分数差<img alt="原文图 78" class="inline-equation" decoding="async" height="22" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-d8999e5cfbf1.png" width="34"/>定义为：
 
@@ -210,7 +210,7 @@ DP-DPO两阶段偏好对齐算法流程图
 
 推理长度、回复质量双目标权重搜索
 
-<figure class="publication-figure figure-landscape" id="blog-figure-7"><div class="figure-heading"><span class="figure-label">图 7</span><button aria-label="放大查看：图 7" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="长度权重变化时,正负样本的长度差与质量差。" decoding="async" height="565" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-1bcd5b094eb2.png" width="1000"/></div><figcaption class="publication-caption">长度权重变化时,正负样本的长度差与质量差。</figcaption></figure>
+<figure class="publication-figure figure-landscape" id="blog-figure-7" style="--figure-ratio: 1.76991150; --figure-native-width: 1000px;"><div class="figure-heading"><span class="figure-label">图 7</span><button aria-label="放大查看：图 7" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="长度权重变化时,正负样本的长度差与质量差。" decoding="async" height="565" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-1bcd5b094eb2.png" width="1000"/></div><figcaption class="publication-caption">长度权重变化时,正负样本的长度差与质量差。</figcaption></figure>
 
 偏好数据正负样本长度差、质量分数差随长度偏好权重变化折线图
 
@@ -220,7 +220,7 @@ DP-DPO两阶段偏好对齐算法流程图
 
 在偏好权重调整的基础上，drop掉融合分数差靠后的样本对
 
-<figure class="publication-figure figure-landscape" id="blog-figure-8"><div class="figure-heading"><span class="figure-label">图 8</span><button aria-label="放大查看：图 8" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="按综合分数差过滤区分度不足的偏好对。" decoding="async" height="444" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-3701b331d269.png" width="1000"/></div><figcaption class="publication-caption">按综合分数差过滤区分度不足的偏好对。</figcaption></figure>
+<figure class="publication-figure figure-wide" id="blog-figure-8" style="--figure-ratio: 2.25225225; --figure-native-width: 1000px;"><div class="figure-heading"><span class="figure-label">图 8</span><button aria-label="放大查看：图 8" class="figure-expand" type="button">查看大图 ↗</button></div><div class="figure-media"><img alt="按综合分数差过滤区分度不足的偏好对。" decoding="async" height="444" loading="lazy" src="../llm-distillation-and-reasoning-compression/images/figure-3701b331d269.png" width="1000"/></div><figcaption class="publication-caption">按综合分数差过滤区分度不足的偏好对。</figcaption></figure>
 
 左子图为正负样本平均长度差随drop比例和长度偏好权重变化热力图，右子图为回复质量热力图
 
