@@ -1,0 +1,90 @@
+name: Render the Mandarin reading
+on:
+  push:
+    branches: [build/one-day-reset-audio]
+permissions:
+  contents: read
+jobs:
+  narrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the synthesizer
+        run: |
+          python -m pip install 'sherpa-onnx==1.12.17' 'numpy<3'
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y ffmpeg
+          curl --fail --location --retry 2 --output "$RUNNER_TEMP/melo.tar.bz2" https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-melo-tts-zh_en.tar.bz2
+          tar -xjf "$RUNNER_TEMP/melo.tar.bz2" -C "$RUNNER_TEMP"
+      - name: Render the reading
+        run: |
+          python - "$RUNNER_TEMP/vits-melo-tts-zh_en" <<'PYTHON'
+          """Render the marked Chinese reading text and record paragraph start times."""
+          import json
+          import re
+          import subprocess
+          import sys
+          import tempfile
+          import wave
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import numpy as np
+          import sherpa_onnx
+
+          root = Path('recording')
+          root.mkdir()
+          model = Path(sys.argv[1])
+          vits = sherpa_onnx.OfflineTtsVitsModelConfig(model=str(model/'model.onnx'), tokens=str(model/'tokens.txt'), lexicon=str(model/'lexicon.txt'), dict_dir=str(model/'dict'))
+          engine = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(vits=vits, num_threads=2)))
+          passages = [
+            "用一天，给生活调个方向",
+            "一张纸，一顿家常饭，一个总说下次再问的问题。从一个普通周日开始，读丹·科关于改变的七个想法。",
+            "先看看，时间去了哪里",
+            "设想一个寻常的周日。你回家吃饭，外婆又讲起她年轻时坐夜班船的事。这回她提到，码头上卖的是咸豆浆。你第一次听说这个细节，想替她录下来。可一想到家里太吵、手机收音差，你又把手机放回了口袋。",
+            "到了晚上，你花了四十分钟挑录音笔。要是有人问你，今天为这件事做了什么，你完全可以答，做了不少功课。可外婆的声音，手机里还是一秒都没有。",
+            "丹·科谈改变，有个很值得借来的角度。一个人嘴上想做的事，和他用时间换到的东西，可能相差很远。查设备马上就有收获，也不用担心开口时两个人都尴尬。看清这点，你就能问一个比“我怎么又拖延了”更有用的问题：我刚才让自己躲过了什么？",
+            "松开那句“我一向如此”",
+            "有些习惯之所以难改，是因为它们替我们保住了一个挺体面的身份。你一直是家里做事周全的那个人。大家请你订票、修电脑、给旧照片分类，你也喜欢把成品拿出来的踏实感。偏偏录下家人的故事，需要你先笨拙地问一句，然后安静地等。",
+            "这时候，硬要自己变得果断，可能还不如允许自己当十分钟的新手。把手机搁在饭桌上，先问外婆愿不愿意留一段声音。她也许会摆手，也许会把正收碗的人叫过来，说，你也坐下听听。两种回答，都比你在心里排练一星期多告诉你一点东西。",
+            "丹·科也谈到，人会逐渐学着审视自己从家人、同事和社会那里接过来的标准。拿刚才的例子说，做事周全当然值得珍惜。可要是这段带着碗筷声的录音，恰好是家里人多年以后最想听的东西，你还会怎样理解“把事情做好”？",
+            "给一天留三个停顿",
+            "早上，摊开一张纸，写下你已经习惯、却舍不得一直这样过下去的一幕。越小越好。比如每次吃完饭都说下回早点来，到了下回，还是只赶得上收桌子。再写另一幕：如果一个月后，家里那顿饭过得正合你意，你会提前多久到，会坐在哪儿，会听谁把哪句话讲完？",
+            "白天，挑一个本来就会等几分钟的时刻。水还没烧开，电梯还没到，你照例想掏手机。就停在这里，回想过去的两个小时。哪件事是你自己选的？哪件事只是刚好排在了眼前？如果此刻还有五分钟，你愿意拿它换什么？想清楚一次，已经足够。",
+            "晚上，把早上写的那两幕再读一遍。假如你写的是想听外婆讲故事，而今天仍在挑设备，就把明天要做的事缩到一次电话那么小。连开场白都可以先写好：外婆，那天你说码头上有家豆浆摊，冬天也开吗？",
+            "一天能留下的，是对自己更准确的一点认识，以及一个明天到了就知道怎么做的约定。早上写得很远，晚上决定从很近的地方起步，这两件事可以同时成立。",
+            "让下一步有个回音",
+            "丹·科借用了游戏的一个特点：玩家动一下，世界就给一点回音。生活里的大目标往往迟迟没有回音，于是人很容易把准备了多久，当成自己走了多远。",
+            "如果你想在一年后留下一份家里的声音档案，这个月可以只做一件事：剪出一段三分钟的故事，发给当时也在饭桌上的人。让他听完告诉你，哪一句让他忽然想起了什么。这个回答，会帮你决定下次问谁、问什么。也给自己定条规矩：有人不想录，就把手机收好，继续吃饭。",
+            "到了下个周日，你可能还是没买录音笔。但外婆提起码头的时候，你记得把筷子放下了。她说，那家豆浆摊的老板，后来成了你外公的朋友。你原以为自己想要的是一份整整齐齐的档案，听到这里才发现，你还想知道故事的下一句。"
+          ]
+          cues = []
+          with tempfile.TemporaryDirectory() as tmp:
+              recording = Path(tmp)/'voice.wav'
+              with wave.open(str(recording), 'wb') as wav:
+                  wav.setnchannels(1)
+                  wav.setsampwidth(2)
+                  wav.setframerate(engine.sample_rate)
+                  for passage in passages:
+                      cues.append(round(wav.getnframes()/engine.sample_rate, 3))
+                      for sentence in re.findall(r'[^。！？]+[。！？]*', passage):
+                          audio = engine.generate(sentence, sid=0, speed=0.99)
+                          if not len(audio.samples):
+                              raise ValueError(f'Empty recording: {sentence}')
+                          wav.writeframes((np.clip(audio.samples, -1, 1)*32767).astype('<i2').tobytes())
+                          wav.writeframes(bytes(2*round(engine.sample_rate*.17)))
+                      wav.writeframes(bytes(2*round(engine.sample_rate*.28)))
+                  duration = round(wav.getnframes()/engine.sample_rate, 3)
+              subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(recording),'-ar','32000','-b:a','72k',str(root/'narration.mp3')],check=True)
+          (root/'timing.json').write_text(json.dumps({'starts':cues,'duration':duration})+'\n')
+          print(f'{len(cues)} passages, {duration} seconds')
+          PYTHON
+      - name: Save recording and timing
+        uses: actions/upload-artifact@v4
+        with:
+          name: one-day-mandarin
+          path: recording/
+          retention-days: 3
